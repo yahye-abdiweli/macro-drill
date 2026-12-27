@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Macro paper drill</title>
+<meta name="claude:search" content="A revision tool for Advanced Macro (EC3623). It sets 22 maths, graph and written questions to do on paper, locks each answer for five minutes, then lets you mark line by line. It also has flashcard decks of multiple choice questions for every item, plus a quick drill on first-order conditions, algebra and curve shifts, a day plan and a progress grid. It also has live graphs with sliders. Dark control-panel look with a 22-part progress dial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--cover:#0d0c1a;--ink:#eeecfa;--on:#eeecfa;--bg:#0d0c1a;--pane:#191731;--line:#35315a;--red:#ff5d73;--ok:#57d9c0;--sub:#aba6cc;--hot:#ff8a3c;--m:#7ab8ff;--g:#57d9c0;--w:#d59bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,header b,nav a,button,.li b,.clock,.num{font-family:"Chakra Petch","Avenir Next",system-ui,sans-serif}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(32px,6vw,48px)}h2{font-size:26px}h3{font-size:19px}p{margin:.6em 0;max-width:68ch}
+.w{max-width:1000px;margin:auto;padding:0 max(16px,4vw)}
+button,.b{font:inherit;font-weight:600;min-height:46px;padding:9px 18px;border:1.5px solid #5a5490;border-radius:9px;background:var(--pane);color:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.m{background:var(--hot);border-color:var(--hot);color:#180b02}button:hover:not(:disabled){border-color:var(--hot)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.m1{font-family:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;font-size:20px;line-height:1.7}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.5px solid;padding:0 .25em}.fr>span:last-child{padding:0 .25em}
+sub,sup{font-size:.68em;line-height:0}.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.s{color:var(--sub);font-size:15px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line)}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding-block:10px}
+header b{font-size:19px;margin-right:auto}nav{display:flex;gap:2px}nav a{color:inherit;text-decoration:none;padding:11px 9px;font-weight:600;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--hot)}
+main{min-height:60vh;padding-bottom:70px}
+.top{padding:26px 0 34px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 75% 45%,#26214d,#0d0c1a 62%)}.top .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px;align-items:center}
+.dial{width:100%;max-width:440px;margin:auto;display:block}.dial text{font:600 13px "Chakra Petch",system-ui,sans-serif;fill:var(--sub);text-anchor:middle;dominant-baseline:central}.dial .now text{fill:#fff}.dial .big{font-size:88px;fill:#fff}.dial .hms{font-size:27px;fill:#ff8a3c;font-variant-numeric:tabular-nums}#spin{transform-origin:250px 250px}@keyframes spin{to{transform:rotate(360deg)}}.dial .sm{font-size:16px}.dial a:focus-visible path{stroke:#fff;stroke-width:3}.dial .now path:first-child{animation:pu 2.4s infinite}@keyframes pu{50%{opacity:.7}}
+.num{font-size:34px;font-weight:700;line-height:1.1}.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}.out>div{background:var(--pane);border-radius:9px;padding:10px 14px}.up,.dn{color:var(--hot);font-weight:600}.lb{display:grid;gap:0 28px}@media(min-width:760px){.lb.one{grid-template-columns:1.25fr 1fr;align-items:start}.lb.two .sls{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}
+.pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.pan svg{width:100%;display:block;background:#12102a;border-radius:9px}.pan text{font:600 16px "Chakra Petch",system-ui,sans-serif;fill:var(--ink)}.pan path{fill:none;stroke-width:3}.a{stroke:var(--m)}.pan .b{stroke:var(--hot)}.pan .d{stroke:#8d87bd;stroke-dasharray:5 5;stroke-width:2}.gh{opacity:.28}
+.form{display:grid;gap:8px;max-width:440px;justify-items:start;margin-top:14px}.form input{width:100%;font-size:17px;margin-bottom:8px}.form label{font-weight:600}.saymsg{font-weight:600;color:var(--hot)}.top p a{color:var(--hot)}
+.now3{display:flex;flex-wrap:wrap;gap:16px clamp(14px,3vw,38px);margin:26px 0 10px}.now3 dt{font:700 38px/1 "Chakra Petch",system-ui,sans-serif}.now3 small{font-size:22px;color:var(--sub)}.now3 dd{margin:4px 0 0;color:var(--sub);font-size:15px;max-width:104px}
+.ln{margin-bottom:30px}.ln h2{color:var(--c);margin-bottom:16px;font-size:23px}.stops{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;padding-bottom:8px}.stops a{color:inherit;text-decoration:none;position:relative;padding-right:14px;font-size:14px;line-height:1.35}.stops b{display:block;font-family:"Chakra Petch",system-ui,sans-serif;font-size:17px;color:var(--c);margin:10px 0 2px}.stops span:last-child{color:var(--sub);display:block}
+.dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:700;background:radial-gradient(circle,var(--bg) 0 46%,transparent 48%),conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--c) 28%,var(--bg)) 0)}.stops a:not(:last-child)::before{content:"";position:absolute;left:40px;right:6px;top:16px;height:2.5px;background:color-mix(in srgb,var(--c) 45%,var(--bg))}.stops a:hover b{text-decoration:underline}
+.sl{display:grid;gap:4px;margin:14px 0}.sl label{display:flex;justify-content:space-between;font-weight:600}input[type=range]{width:100%;min-height:44px;accent-color:var(--hot);padding:0;border:0;background:none}.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips button{flex:none}.chips [aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
+.li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.li b{flex:0 0 44px}.li span{flex:1}.li em{font-style:normal;font-size:15px;color:var(--sub);text-align:right}.li em.y{color:var(--red);font-weight:700}
+section{padding-top:32px}.q{background:var(--pane);border:1px solid var(--line);padding:20px 22px;margin:18px 0;border-radius:9px}.q ul,.q ol{padding-left:1.3em;margin:.5em 0}
+.st{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}.st>div:first-child{grid-column:1/-1;font-weight:600}.why{grid-column:1/-1;font-size:15px;color:var(--sub)}
+.mk{display:flex;gap:6px}.mk button{min-width:46px;padding:6px 10px}.mk button[aria-pressed=true].g{background:var(--ok);border-color:var(--ok);color:var(--bg)}.mk button[aria-pressed=true].x{background:var(--red);border-color:var(--red);color:var(--bg)}
+.clock{font-size:clamp(54px,12vw,92px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+figure{margin:18px 0;background:#fff;padding:10px;border:1px solid var(--line);border-radius:6px}figure img{display:block;max-width:100%;max-height:640px;margin:auto}
+.op{display:grid;gap:10px;margin:18px 0}.op button{text-align:left;font-weight:400;padding:10px 16px}.op .right{background:var(--ok);border-color:var(--ok);color:var(--bg);opacity:1}.op .wrong{background:var(--red);border-color:var(--red);color:var(--bg);opacity:1}
+input{font:inherit;font-size:20px;min-height:46px;width:150px;padding:6px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:inherit}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar div{height:100%;background:var(--hot)}
+textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;padding:10px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:6px}
+</style>
+<header><div class="w"><b>Macro paper drill</b><nav><a href="#today">Today</a><a href="#all">All 22</a><a href="#lab">Lab</a><a href="#drill">Drill</a><a href="#log">Log</a></nav></div></header>
+<main id="v"><div class="w"><p>Loading…</p></div></main>
+<script>
+/*DATA*/
+/*MORE*/
+/*LAB*/
+</script>
+<script>const IMG=/*IMG*/{};</script>
+<script>{
+const $=s=>document.querySelector(s),v=$('#v'),K='macro623';
+let S={i:{},c:{},d:{},m:{},t:{},ses:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},save=()=>{keep();clearTimeout(cloud.t);cloud.t=setTimeout(send,4000)};
+const dk=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nice=k=>new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const it=id=>ITEMS.find(x=>x.id==id),st=id=>S.i[id]||(S.i[id]={});
+const passed=()=>ITEMS.filter(x=>S.i[x.id]&&S.i[x.id].p).length;
+const due=()=>{const t=dk(),o=[];for(const [d,ids] of Object.entries(PLAN))if(d<=t)for(const i of ids)if(!st(i).p)o.push([i,d<t]);return o};
+const target=(o=0)=>Object.entries(PLAN).filter(([d])=>d<=dk(o)).reduce((a,[,x])=>a+x.length,0);
+const status=id=>{const s=st(id);return s.p?'Passed '+nice(s.p):s.f?'Missed '+(s.m||'')+' line'+(s.m==1?'':'s')+', redo':s.l?'Learned, do it blank':'Not started'};
+const row=(id,late)=>`<a class="li" href="#q-${id}"><b>${id}</b><span>${it(id).t}</span><em class="${late?'y':''}">${late?'Overdue':status(id)}</em></a>`;
+let tick=null,curLab=null;
+/*SYNC*/
+
+// How full an item is: a quarter for learning it, up to half more for its flashcards, full only when passed blank
+const deckOf=id=>CARDS.filter(c=>c[1]==id),fill=id=>{const s=S.i[id]||{};if(s.p)return 1;const k=deckOf(id);return(s.l||s.a?.25:0)+.5*k.filter(c=>S.c[c[0]]&&S.c[c[0]].b>0).length/k.length};
+const addTime=t=>{const k=dk()+'|'+DEV;S.m[k]=Math.round((S.m[k]||0)+t)},minsToday=()=>Math.round(Object.keys(S.m).reduce((n,k)=>n+(k.slice(0,10)===dk()?S.m[k]:0),0)/60);
+let act=Date.now();for(const e of['pointerdown','keydown','scroll'])addEventListener(e,()=>{act=Date.now()},{passive:true});
+setInterval(()=>{if(!document.hidden&&Date.now()-act<9e4&&!$('#ck')){addTime(10);keep()}},1e4);
+const LINES=[['Maths','M'],['Graphs','G'],['Written','W']];
+const map=()=>LINES.map(([h,k])=>`<div class="ln" style="--c:var(--${k.toLowerCase()})"><h2>${h}</h2><div class="stops">${ITEMS.filter(x=>x.id[0]==k).map(x=>{const f=fill(x.id),p=Math.round(f*100);return `<a href="#q-${x.id}" aria-label="${x.id} ${x.t}: ${st(x.id).p?'passed':p+'% ready'}"><span class="dot" style="--p:${p}%">${st(x.id).p?'✓':''}</span><b>${x.id}</b><span>${x.t}</span></a>`}).join('')}</div></div>`).join('');
+function today(){
+ const D=due(),t=dk(),first=PLAN[t]||NOTE[t]?null:t<'2026-12-28'?'2026-12-28':null,n=passed(),tg=target(),left=Math.max(0,Math.round((new Date('2027-01-13T12:00')-new Date(t+'T12:00'))/864e5));
+ const list=first?PLAN[first].map(i=>[i,false]):D,go=list.find(([i])=>!st(i).p);
+ v.innerHTML=`<div class="top"><div class="w"><div><h1>${go?`Paper first: ${go[0]}`:NOTE[t]?'Timed paper today':'Today’s paper is done'}</h1>
+ <p>${go?it(go[0]).t+'. Shut everything else, no show playing, pen in your hand.':NOTE[t]||'Now the quick drill, then stop.'}</p>
+ <div class="row">${go?`<button class="m" data-go="q-${go[0]}">Open ${go[0]}</button>`:''}<button class="${go?'':'m'}" data-go="drill">10 minute drill</button></div>
+ ${SITE&&!sess()?'<p><a href="#account">Sign in</a> to save online and share progress between your Mac and phone.</p>':''}
+ <dl class="now3"><div><dt>${n}<small>/22</small></dt><dd>passed blank on paper</dd></div><div><dt>${CARDS.filter(c=>S.c[c[0]]).length}<small>/${CARDS.length}</small></dt><dd>cards seen</dd></div><div><dt>${minsToday()}</dt><dd>minutes today</dd></div></dl>
+ <p>${tg?`Target tonight: ${tg} of 22 passed.`+(target(-1)>n?` You are ${target(-1)-n} behind from earlier days.`:''):''}</p></div>
+ ${dial(n,left,list)}</div></div>
+ <div class="w"><section class="map">${map()}<p class="s">Learning an item fills a quarter. Its flashcards fill up to half more. Only a blank pass on paper fills it completely.</p></section>${NOTE[t]&&go?`<section><h2>Today’s main job</h2><p>${NOTE[t]}</p></section>`:''}
+ <section><h2>${first?'First day: '+nice(first):'To do on paper'}</h2>${list.length?list.map(([i,l])=>row(i,l)).join(''):'<p>Nothing left for today.</p>'}</section>
+ <section><h2>The plan</h2>${Object.entries(PLAN).map(([d,x])=>`<div class="li"><b style="flex-basis:112px">${nice(d)}</b><span>${x.map(i=>st(i).p?`<s>${i}</s>`:i).join(', ')}</span></div>`).join('')}${Object.entries(NOTE).map(([d,x])=>`<div class="li"><b style="flex-basis:112px">${nice(d)}</b><span>${x}</span></div>`).join('')}</section></div>`;
+ count();tick=setInterval(count,1000);
+}
+function dial(n,left,list){const c=250,k=ITEMS.length,P=(R,a)=>[c+R*Math.sin(a),c-R*Math.cos(a)].map(q=>q.toFixed(1)).join(' ');
+ const arc=(a,b,x)=>`<path d="M${P(172,a)}A172 172 0 0 1 ${P(172,b)}L${P(205,b)}A205 205 0 0 0 ${P(205,a)}Z" ${x}/>`;return `<svg class="dial" viewBox="0 0 500 500" role="group" aria-label="${n} of 22 passed, ${left} days to the exam">${ITEMS.map((x,i)=>{const a=i*2*Math.PI/k+.02,b=(i+1)*2*Math.PI/k-.02,on=st(x.id).p,now=list.some(l=>l[0]==x.id),col=`var(--${x.id[0].toLowerCase()})`;return `<a href="#q-${x.id}" class="${now&&!on?'now':''}" aria-label="${x.id} ${x.t}: ${status(x.id)}">${arc(a,b,`fill="${col}" opacity="${now?.42:.22}"`)}${fill(x.id)?arc(a,a+(b-a)*fill(x.id),`fill="${col}"`):''}<text x="${P(226,(a+b)/2).split(' ')[0]}" y="${P(226,(a+b)/2).split(' ')[1]}">${x.id}</text></a>`}).join('')}
+ ${Array.from({length:60},(_,i)=>{const a=i*Math.PI/30,g=i%5?148:142;return `<path d="M${P(g,a)}L${P(156,a)}" stroke="${i%5?'#4a4580':'#8d87bd'}" stroke-width="2"/>`}).join('')}
+ <defs><linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a3c" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3c" stop-opacity=".45"/></linearGradient></defs>
+ <g id="spin"><path d="M250 250L${P(156,-Math.PI/5)}A156 156 0 0 1 ${P(156,0)}Z" fill="url(#sw)"/><path d="M250 250L${P(156,0)}" stroke="#ff8a3c" stroke-width="2.5"/></g>
+ <circle cx="250" cy="250" r="104" fill="#151230"/><text class="big" id="cdD" x="250" y="222"></text><text class="sm" id="cdL" x="250" y="270"></text><text class="hms" id="cdT" x="250" y="298"></text><text class="sm" x="250" y="330">${n}/22 passed</text></svg>`}
+const EXAM=new Date('2027-01-13T09:30').getTime();
+function count(){if(!$('#cdT'))return clearInterval(tick);const now=Date.now(),t=Math.max(0,Math.floor((EXAM-now)/1000)),d=Math.floor(t/86400),z=x=>String(x).padStart(2,'0');$('#cdD').textContent=d;$('#cdL').textContent=d==1?'day to the exam':'days to the exam';$('#cdT').textContent=z(Math.floor(t/3600)%24)+':'+z(Math.floor(t/60)%60)+':'+z(t%60);
+ const g=$('#spin');if(matchMedia('(prefers-reduced-motion:reduce)').matches)g.style.transform=`rotate(${new Date(now).getSeconds()*6}deg)`;else if(!g.style.animation)g.style.animation=`spin 60s linear -${now%60000}ms infinite`}
+function lab(id){const L=LABS.find(l=>l.id==id)||LABS[0],p={},base={};L.s.forEach(q=>p[q[0]]=base[q[0]]=q[5]);const fm=x=>(Math.round(x*10)/10).toString().replace('-','−');
+ v.innerHTML=`<div class="w"><section><h2>Lab: ${L.t}</h2><div class="chips" role="group" aria-label="Choose a graph">${LABS.map(l=>`<button data-lab="${l.id}" aria-pressed="${l==L}">${l.t}</button>`).join('')}</div>
+ <p><b>Guess first.</b> ${L.ask}</p><div class="lb ${L.draw(base).panels.length>1?'two':'one'}"><div class="pan" id="pan"></div><div><div class="sls">${L.s.map(q=>`<div class="sl"><label for="s-${q[0]}">${q[1]}<span id="o-${q[0]}"></span></label><input type="range" id="s-${q[0]}" min="${q[2]}" max="${q[3]}" step="${q[4]}" value="${q[5]}"></div>`).join('')}</div><div class="out" id="out" aria-live="polite"></div></div></div>
+ <div class="row"><button id="rs0">Reset</button><button id="why">What did it show?</button></div><p id="wy" hidden>${L.end}</p><p class="s">Faint lines are the starting point. The numbers are made up, so read the directions. Then draw it by hand: ${L.also.map(a=>`<a style="color:var(--hot)" href="#q-${a}">${a}</a>`).join(', ')}.</p></section></div>`;
+ const B=L.draw(base),draw=()=>{const D=L.draw(p);$('#pan').innerHTML=D.panels.map((g,gi)=>{const X=x=>44+x/g.xm*330,Y=y=>300-y/g.ym*280,pa=(c,h)=>c.map(q=>`<path class="${q[1]}${h?' gh':''}" d="M${q[0].map(z=>X(z[0]).toFixed(1)+' '+Y(z[1]).toFixed(1)).join('L')}"/>`).join('');
+  return `<svg viewBox="0 0 390 336" role="img" aria-label="${g.y} against ${g.x}"><clipPath id="cp${gi}"><rect x="44" y="12" width="336" height="289"/></clipPath><path d="M44 12V300H380" stroke="#8d87bd" style="stroke-width:2"/><g clip-path="url(#cp${gi})">${pa(B.panels[gi].c,1)}${pa(g.c)}</g>${g.c.filter(q=>q[2]).map(q=>{const [u,o]=q[0],z=seq(0,1,50).map(f=>[u[0]+(o[0]-u[0])*f,u[1]+(o[1]-u[1])*f]).filter(z=>z[0]>0&&z[0]<g.xm*.88&&z[1]>g.ym*.12&&z[1]<g.ym*.9).pop()||u;return `<text x="${X(z[0])+8}" y="${Y(z[1])+(o[1]>u[1]?14:-6)}">${q[2]}</text>`}).join('')}${g.pt.map(z=>`<circle cx="${X(z[0])}" cy="${Y(z[1])}" r="6" fill="#fff"/><text x="${X(z[0])+10}" y="${Y(z[1])-9}">${z[2]}</text>`).join('')}<text x="376" y="325" text-anchor="end">${g.x}</text><text x="52" y="26">${g.y}</text></svg>`}).join('');
+  $('#out').innerHTML=D.out.map((o,i)=>{const d=o[1]-B.out[i][1],z=Math.abs(d)<.05;return `<div>${o[0]}<div class="num">${fm(o[1])}</div><span class="${z?'s':d>0?'up':'dn'}">${z?'No change':d>0?'▲ Up':'▼ Down'}</span></div>`}).join('');L.s.forEach(q=>$('#o-'+q[0]).textContent=p[q[0]])};
+ L.s.forEach(q=>$('#s-'+q[0]).oninput=e=>{p[q[0]]=+e.target.value;draw()});$('#rs0').onclick=()=>{L.s.forEach(q=>{p[q[0]]=q[5];$('#s-'+q[0]).value=q[5]});draw()};$('#why').onclick=()=>{$('#wy').hidden=false};draw();const ch=$('.chips [aria-pressed=true]');ch.parentNode.scrollLeft=ch.offsetLeft-20}
+function all(){v.innerHTML='<div class="w">'+[['Maths','M'],['Graphs','G'],['Written','W']].map(([h,k])=>`<section><h2>${h}</h2>${ITEMS.filter(x=>x.id[0]==k).map(x=>row(x.id)).join('')}</section>`).join('')+'</div>'}
+const figs=x=>(x.img||[]).map(k=>`<figure><img src="${IMG[k]}" alt="Finished graph for ${x.id}"></figure>`).join('');
+const step=(s,ans)=>`<div>${s[0]}</div>${ans?`<div class="m1">${s[1]}</div>`:''}`;
+
+function item(id){const x=it(id),s=st(id);
+ v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><p class="s">${x.src}. ${status(id)}.</p><div class="q">${x.q}</div>
+ <div class="row"><button class="${s.l||s.f||s.p?'':'m'}" data-learn="${id}">Learn it, one line at a time</button><button class="${s.l||s.f||s.p?'m':''}" data-blank="${id}">Do it blank</button><button data-deck="${id}">Flashcards (${CARDS.filter(c=>c[1]==id).length})</button>${LABS.some(l=>l.also.includes(id))?`<button data-lab="${LABS.find(l=>l.also.includes(id)).id}">Live graph</button>`:''}</div>
+ <p class="s">Never seen it, or stuck? Learn it first. Only a blank attempt can count as a pass.</p></section></div>`}
+
+function learn(id){const x=it(id);let n=0,shown=false;st(id).l=dk();save();
+ const draw=()=>{v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><div class="q">${x.q}</div>
+ ${x.steps.slice(0,n).map(s=>`<div class="st">${step(s,1)}</div>`).join('')}
+ ${n<x.steps.length?`<div class="st" id="cur">${step(x.steps[n],shown)}${shown&&x.steps[n][2]?`<div class="why">${x.steps[n][2]}</div>`:''}</div>
+ <div class="row">${shown?'<button class="m" id="nx">Next line</button>':'<button class="m" id="sh">I’ve written it. Show the line</button>'}</div><p class="s">Line ${n+1} of ${x.steps.length}. Write your version on paper before you look.</p>`
+ :`${figs(x)}<h3 style="margin-top:24px">Now shut the laptop and do it blank</h3><p>You have just seen every line, so this only proves something once you can write it alone.</p><div class="row"><button class="m" data-blank="${id}">Start the blank attempt</button></div>`}</section></div>`;
+ const a=$('#sh'),b=$('#nx');if(a){a.onclick=()=>{shown=true;draw();$('#nx').focus({preventScroll:true})}}if(b)b.onclick=()=>{n++;shown=false;draw();const c=$('#cur')||$('.row');c.scrollIntoView({block:'center'})}};
+ draw();scrollTo(0,0)}
+
+const LOCK=300;
+function blank(id){const x=it(id);if(!S.t[id]||Date.now()-S.t[id]>3*36e5){S.t[id]=Date.now();save()}
+ v.innerHTML=`<div class="w"><section><h2>${id}: blank attempt</h2><div class="q">${x.q}</div><div class="clock" id="ck" role="timer">0:00</div>
+ <p>On paper, closed book. Stuck on a line? Leave a gap and carry on. “idk” on paper is fine.</p>
+ <div class="row"><button class="m" id="mk" disabled>Mark it</button><button id="rs">Restart the clock</button></div><p class="s" id="lk"></p></section></div>`;
+ const f=()=>{const e=Math.floor((Date.now()-S.t[id])/1000);if(!$('#ck'))return clearInterval(tick);$('#ck').textContent=Math.floor(e/60)+':'+String(e%60).padStart(2,'0');const ok=e>=LOCK;$('#mk').disabled=!ok;$('#lk').textContent=ok?'Finished writing? Mark it.':'The answer unlocks after 5 minutes of trying.'};
+ f();tick=setInterval(f,1000);$('#rs').onclick=()=>{S.t[id]=Date.now();save();f()};$('#mk').onclick=()=>{addTime(Math.min(3600,(Date.now()-S.t[id])/1000));save();mark(id)}}
+function mark(id){clearInterval(tick);const x=it(id),r=x.steps.map(()=>null);
+ v.innerHTML=`<div class="w"><section><h2>${id}: mark your page</h2><p>Was this line on your paper, complete? A dropped λ, a wrong sign or a missing reason is a miss.</p>${figs(x)}
+ ${x.steps.map((s,i)=>`<div class="st">${step(s,1)}<div class="mk" data-i="${i}"><button class="g" aria-pressed="false" aria-label="Got line ${i+1}">Got</button><button class="x" aria-pressed="false" aria-label="Missed line ${i+1}">Miss</button></div>${s[2]?`<div class="why">${s[2]}</div>`:''}</div>`).join('')}
+ <div class="row"><button class="m" id="fin" disabled>Save the mark</button></div><p class="s">Source: ${x.src}</p></section></div>`;scrollTo(0,0);
+ v.querySelectorAll('.mk').forEach(m=>m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.classList.contains('g');r[+m.dataset.i]=g;m.querySelector('.g').setAttribute('aria-pressed',g);m.querySelector('.x').setAttribute('aria-pressed',!g);$('#fin').disabled=r.includes(null)});
+ $('#fin').onclick=()=>{const m=r.filter(q=>!q).length,s=st(id);delete S.t[id];s.u=Date.now();s.a=(s.a||0)+1;s.last=dk();if(m){s.f=(s.f||0)+1;s.m=m;delete s.p;s.w=x.steps.filter((_,i)=>!r[i]).map(q=>q[0].replace(/<[^>]+>/g,''))}else{s.p=dk();delete s.w;delete s.m}save();post('paper',report());
+ v.innerHTML=`<div class="w"><section><h1>${m?`Not a pass: ${m} line${m>1?'s':''} missed`:`${id} passed`}</h1>${m?`<p>Fix these on your page, close everything, then write the whole thing again.</p>${x.steps.filter((_,i)=>!r[i]).map(q=>`<div class="st">${step(q,1)}</div>`).join('')}<div class="row"><button class="m" data-blank="${id}">Do it blank again</button><button data-go="today">Later</button></div>`:`<p>${passed()} of 22. Take a proper break before the next one.</p><div class="row"><button class="m" data-go="today">Back to today</button></div>`}</section></div>`;scrollTo(0,0)}}
+
+const mkc=c=>{const q=c[2]();return{id:c[0],it:c[1],q:q.q,w:q.w,n:q.n,o:q.o&&q.o.map((h,i)=>({h,i})).sort(()=>Math.random()-.5)}};
+const inDeck=(c,k)=>!k||c[1]==k||c[1][0]==k;
+function newSes(deck=null){const t=dk(),seen=c=>S.c[c[0]],sh=a=>a.sort(()=>Math.random()-.5);
+ const dueC=sh(CARDS.filter(c=>inDeck(c,deck)&&seen(c)&&seen(c).d<=t)).sort((a,b)=>seen(a).b-seen(b).b);
+ const ids=new Set(due().map(d=>d[0]).concat(PLAN[t]||PLAN['2026-12-28']));
+ const fresh=sh(CARDS.filter(c=>inDeck(c,deck)&&!seen(c))).sort((a,b)=>ids.has(b[1])-ids.has(a[1]));
+ const late=sh(CARDS.filter(c=>inDeck(c,deck)&&seen(c)&&seen(c).d>t));
+ S.ses={q:[...dueC,...fresh,...late].slice(0,deck&&deck.length>1?20:12).map(mkc),deck,i:0,ok:0,n:0,miss:[],d:t};save()}
+function drill(){if(!S.ses||S.ses.d!=dk()||S.ses.i>=S.ses.q.length)newSes();card()}
+function card(){const s=S.ses,c=s.q[s.i];
+ if(!c){const dd=dk()+'|'+DEV;S.d[dd]=(S.d[dd]||0)+s.n;const miss=[...new Set(s.miss)],dk0=s.deck,one=dk0&&dk0.length>1;S.ses=null;save();post('session',report());
+  v.innerHTML=`<div class="w"><section><h1>${s.ok} of ${s.first||12} right first time</h1><p>${miss.length?'Missed cards come back tomorrow. They belong to: '+miss.join(', ')+'.':'Nothing missed.'} This is practice. Only a page written blank counts towards the 22.</p><div class="row"><button class="m" data-go="today">Back to paper</button>${one?`<button data-go="q-${dk0}">${dk0}</button>`:''}<button id="again">${one?'Same deck again':'Another 12'}</button></div></section></div>`;$('#again').onclick=()=>{newSes(dk0);card()};return}
+ s.first=s.first||s.q.length;
+ v.innerHTML=`<div class="w"><section><div class="chips" role="group" aria-label="Choose a deck">${[["","Mixed"],["M","Maths"],["G","Graphs"],["W","Written"]].concat(s.deck&&s.deck.length>1?[[s.deck,s.deck]]:[]).map(([k,t])=>`<button data-deck="${k}" aria-pressed="${(s.deck||"")==k}">${t}</button>`).join("")}</div><div class="bar"><div style="width:${s.i/s.q.length*100}%"></div></div><p class="s">${s.i+1} of ${s.q.length}, from ${c.it}${c.again?'. You missed this one earlier':''}</p><div class="q m1">${c.q}</div>
+ ${c.o?`<div class="op m1">${c.o.map((o,i)=>`<button data-o="${i}">${o.h}</button>`).join('')}</div>`:`<form class="row" id="fm"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="m">Check</button></form>`}<div id="fb" aria-live="polite"></div></section></div>`;
+ const done=ok=>{const o={...(S.c[c.id]||{b:0})};s.n++;if(ok&&!c.again){s.ok++;o.b=Math.min(4,o.b+1);o.d=dk([1,2,4,7,14][o.b])}else if(!ok){o.b=0;o.d=dk(1);s.miss.push(c.it);const src=CARDS.find(k=>k[0]==c.id),n=mkc(src);n.again=1;s.q.splice(Math.min(s.i+4,s.q.length),0,n)}o.u=Date.now();S.c[c.id]=o;s.i++;save();
+  $('#fb').innerHTML=`<h3 style="color:var(${ok?'--ok':'--red'})">${ok?'Right':'Not quite'}</h3><p class="m1">${c.w}</p><div class="row"><button class="m" id="nx">Next</button></div>`;$('#nx').onclick=()=>{card();scrollTo(0,0)};$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})};
+ if(c.o)v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=c.o[+b.dataset.o].i===0;v.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;if(c.o[+z.dataset.o].i===0)z.classList.add('right')});if(!ok)b.classList.add('wrong');done(ok)});
+ else{$('#num').focus({preventScroll:true});$('#fm').onsubmit=e=>{e.preventDefault();const r=$('#num').value.replace(/[£,\s]/g,'').replace('−','-').replace('%',''),fr=r.match(/^(-?[\d.]+)\/([\d.]+)$/),x=fr?fr[1]/fr[2]:parseFloat(r);if(r===''||isNaN(x))return;$('#num').disabled=true;$('#fm button').disabled=true;done(Math.abs(x-c.n)<=0.0101)}}}
+
+const report=()=>{const l=[`EC3623 MACRO UPDATE, ${nice(dk())}`,`Passed blank on paper (self-marked): ${passed()} of 22`];for(const x of ITEMS){const s=st(x.id);if(s.p||s.f||s.l)l.push(`${x.id} ${x.t}: ${status(x.id)}${s.w?' ('+s.w.join('; ')+')':''}`)}l.push(`Drill cards today: ${cardsOn(dk())}`);const m=CARDS.filter(c=>S.c[c[0]]&&S.c[c[0]].b==0).map(c=>c[1]);if(m.length)l.push('Drill misses in: '+[...new Set(m)].join(', '));return l.join('\n')};
+const PROMPT=`I am revising EC3623 Advanced Macro (Williamson, Macroeconomics).
+Exam 13 January. Teach one small step at a time, ask and wait.
+Hints before answers. No praise. Only a correct answer moves on.
+If my answer looks pasted from another AI, say so and ask again.
+Teach a method I don't know, then make me redo it blank on paper.
+My slips: losing lambda or /(1+r) in FOCs, losing "we",
+writing L = 0, flipping fractions, leaving out the reason.
+Do not write new mock papers. Here is the question:`;
+function log(){v.innerHTML=`<div class="w">${SITE?`<section><h2>Saving</h2><p>${sess()?cloud.state+'.':'Saved in this browser only. Sign in to save online and use your phone too.'}</p><div class="row"><button class="${sess()?'':'m'}" data-go="account">${sess()?'Your sign-in':'Sign in'}</button></div></section>`:''}<section><h2>Report</h2><p>Copy this into the macro chat when Pro is back, or into Uni admin.</p><textarea id="rp" readonly>${report().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><div class="row"><button class="m" data-copy="rp">Copy report</button></div></section>
+ <section><h2>Help from a free chat</h2><p>Paste this, then one question at a time.</p><textarea id="pr" readonly>${PROMPT}</textarea><div class="row"><button data-copy="pr">Copy prompt</button></div></section>
+ <section><h2>Move progress to another device</h2><p>${SITE?'Signing in does this for you. Without signing in, progress stays in this browser. To move it by hand,':'Progress is saved in this browser only. To move it,'} copy the code, paste it on the other device, then press Load. Nothing already there is lost.</p><textarea id="cd" spellcheck="false" aria-label="Progress code">${btoa(JSON.stringify({i:S.i,c:S.c,d:S.d,m:S.m}))}</textarea><div class="row"><button data-copy="cd">Copy code</button><button id="ld">Load pasted code</button></div><p class="s" id="ms" aria-live="polite"></p></section>
+ <section><h2>About the answers</h2><p>Questions are shortened from your seminar sheets, slides and the 2025-26 paper; the exact wording is in your offline pack. Answers follow the files named on each page. The graphs were redrawn by Claude, so where a graph and your slides differ, trust the slides. Nothing from the official mock is here.</p></section></div>`;
+ $('#ld').onclick=()=>{try{const o=JSON.parse(atob($('#cd').value.trim()));if(!o.i||!o.c)throw 0;merge(o);save();log();$('#ms').textContent='Loaded.'}catch(e){$('#ms').textContent='That code didn’t work. Copy the whole thing and try again.'}}}
+
+document.addEventListener('click',e=>{const na=e.target.closest('nav a');if(na&&na.getAttribute('href')===location.hash)route();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){location.hash==='#'+d.go?route():location.hash=d.go}
+ else if(d.learn)learn(d.learn);else if(d.deck!==undefined){newSes(d.deck||null);location.hash==='#drill'?card():location.hash='drill'}else if(d.lab){curLab=d.lab;location.hash==='#lab'?lab(curLab):location.hash='lab'}else if(d.blank){clearInterval(tick);blank(d.blank);scrollTo(0,0)}
+ else if(d.copy){const t=$('#'+d.copy);t.select();const ok=()=>{b.textContent='Copied'};if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,()=>{if(document.execCommand('copy'))ok()});else if(document.execCommand('copy'))ok()}});
+function route(){clearInterval(tick);const h=location.hash.slice(1)||'today',q=h.match(/^q-([MGW]\d+)$/);
+ const r=q&&it(q[1])?'all':['today','all','lab','drill','log','account'].includes(h)?h:'today';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(q&&it(q[1]))item(q[1]);else({today,all,lab:()=>lab(curLab),drill,log,account:()=>account()})[r]();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+if(location.hostname.endsWith('github.io')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
