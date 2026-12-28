@@ -33,7 +33,7 @@ steps:[
 q:`A consumer has h hours, split between leisure l and work. The wage is w and profit income is π. U = ln C + β ln l.
 <ul><li>Write the budget constraint.</li><li>Write the Lagrangian and find the FOCs.</li><li>Find labour supplied.</li></ul>`,
 steps:[
-['Budget constraint','C = w(h − l) + π','Hours worked are h − l. Profit is added on, not multiplied. 10 hours free, 4 of leisure, £20 an hour, £30 profit: 20 × 6 + 30 = 150.'],
+['Budget constraint','C = w(h − l) + π','Hours worked are h − l. Profit is added on, not multiplied.'],
 ['The full max line','max over C, l: ln C + β ln l &nbsp; s.t. C = w(h − l) + π'],
 ['The Lagrangian',`${L} = ln C + β ln l + λ(C − w(h − l) − π)`,'No “= 0” on this line.'],
 ['FOC for C',`${F('1','C')} + λ = 0`],
