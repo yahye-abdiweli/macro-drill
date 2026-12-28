@@ -31,6 +31,14 @@ main{min-height:60vh;padding-bottom:70px}
 .ln{margin-bottom:30px}.ln h2{color:var(--c);margin-bottom:16px;font-size:23px}.stops{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;padding-bottom:8px}.stops a{color:inherit;text-decoration:none;position:relative;padding-right:14px;font-size:14px;line-height:1.35}.stops b{display:block;font-family:"Chakra Petch",system-ui,sans-serif;font-size:17px;color:var(--c);margin:10px 0 2px}.stops span:last-child{color:var(--sub);display:block}
 .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:700;background:radial-gradient(circle,var(--bg) 0 46%,transparent 48%),conic-gradient(var(--c) var(--p),color-mix(in srgb,var(--c) 28%,var(--bg)) 0)}.stops a:not(:last-child)::before{content:"";position:absolute;left:40px;right:6px;top:16px;height:2.5px;background:color-mix(in srgb,var(--c) 45%,var(--bg))}.stops a:hover b{text-decoration:underline}
 .slot{min-height:64px;border-bottom:2px solid var(--line);padding:10px 2px 14px;margin:18px 0 14px;line-height:2.3}.slot button,.bank button{font:inherit;line-height:1.3;padding:7px 13px;min-height:46px;margin:3px 6px 3px 0}.slot button{border-color:var(--hot)}.bank .used{visibility:hidden}.gap{display:inline-block;min-width:90px;height:30px;border-bottom:2px solid #5a5490;vertical-align:middle;margin:0 5px}.gap.on{border-color:var(--hot)}
+.gb{display:grid;gap:18px 30px}@media(min-width:860px){.gb{grid-template-columns:1.15fr 1fr;align-items:start}.gb.wide{grid-template-columns:1fr}.gfs.two{grid-template-columns:1fr 1fr}.gb:not(.wide) .gfs{position:sticky;top:12px}}
+.gfs{display:grid;gap:12px;scroll-margin-top:10px}.gf{background:#12102a;border-color:var(--line);margin:0;padding:6px}.gf figcaption{font-weight:600;padding:4px 8px}.gf svg{width:100%;display:block;max-height:62vh}.gf text{font:600 15px "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;fill:var(--ink)}.gf text{paint-order:stroke;stroke:#12102a;stroke-width:5px;stroke-linejoin:round}.gf .cand text{stroke:none}.gf .sm{font-size:13px;fill:var(--sub)}.gf .ax{font-size:14px;fill:#fff}.gf path{fill:none;stroke-width:3;stroke-linecap:round}.gf .axis{stroke:#8d87bd;stroke-width:2}.gf .a{stroke:var(--m)}.gf .b{stroke:var(--hot)}.gf .ta{fill:var(--m)}.gf .tb{fill:var(--hot)}.gf .d{stroke:#d8d4f5;stroke-width:2;stroke-dasharray:7 5}.gf .dt{stroke:#6a6496;stroke-width:1.5;stroke-dasharray:3 5}.gf circle{fill:#fff}
+.gf path.new{stroke-dasharray:1;animation:dw .7s ease-out}@keyframes dw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.gf circle.new{animation:pp .5s}@keyframes pp{from{opacity:0}}
+.cand{cursor:pointer}.cand .hit{stroke:transparent;stroke-width:26}.cand .cd{stroke:#eeecfa;stroke-width:2.5;stroke-dasharray:3 7;opacity:.75}.cand circle{fill:#26214d;stroke:#eeecfa;stroke-width:2}.gf .cand text{font-size:16px;fill:#fff}.cand:hover .cd{stroke:var(--hot);opacity:1}.cand:hover circle{stroke:var(--hot)}.cand.bad{opacity:.18;pointer-events:none}
+.gq h3{line-height:1.3}.gq .row .gl{min-width:64px}.gq .wrong{background:var(--red);border-color:var(--red);color:var(--bg);opacity:1}.gq .right{background:var(--ok);border-color:var(--ok);color:var(--bg);opacity:1}.yes b{color:var(--ok)}.no b{color:var(--red)}
+.stage{display:flex;gap:8px;margin:14px 0 0}.stage span{flex:1;max-width:150px;border-top:4px solid var(--line);padding-top:6px;font-weight:600;color:var(--sub);font-size:15px}.stage .on{border-color:var(--hot);color:var(--ink)}.stage .dn{border-color:var(--ok)}
+.dr{padding:12px 0;border-bottom:1px solid var(--line)}.dr>span{font-weight:600}.dr div{display:flex;gap:6px;margin-top:8px}.dr button{flex:1;padding:6px 4px;font-size:15px}.dr [aria-pressed=true]{border-color:var(--hot);color:var(--hot)}.dr .right,.dr .wrong{color:var(--bg)!important}
+.chain{padding-left:1.4em}.chain li{margin:8px 0}.chain:empty{display:none}
 .sl{display:grid;gap:4px;margin:14px 0}.sl label{display:flex;justify-content:space-between;font-weight:600}input[type=range]{width:100%;min-height:44px;accent-color:var(--hot);padding:0;border:0;background:none}.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chips button{flex:none}.chips [aria-pressed=true]{border-color:var(--hot);color:var(--hot)}
 .li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.li b{flex:0 0 44px}.li span{flex:1}.li em{font-style:normal;font-size:15px;color:var(--sub);text-align:right}.li em.y{color:var(--red);font-weight:700}
 section{padding-top:32px}.q{background:var(--pane);border:1px solid var(--line);padding:20px 22px;margin:18px 0;border-radius:9px}.q ul,.q ol{padding-left:1.3em;margin:.5em 0}
@@ -50,6 +58,7 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;
 /*MORE*/
 /*EXTRA*/
 /*BUILDC*/
+/*GRAPHS*/
 /*LAB*/
 </script>
 <script>const IMG=/*IMG*/{};</script>
@@ -114,10 +123,10 @@ const step=(s,ans)=>`<div>${s[0]}</div>${ans?`<div class="m1">${s[1]}</div>`:''}
 
 function item(id){const x=it(id),s=st(id);
  v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><p class="s">${x.src}. ${status(id)}.</p><div class="q">${x.q}</div>
- <div class="row"><button class="${s.l||s.f||s.p?'':'m'}" data-learn="${id}">Learn it, one line at a time</button><button class="${s.l||s.f||s.p?'m':''}" data-blank="${id}">Do it blank</button><button data-deck="${id}">Flashcards (${CARDS.filter(c=>c[1]==id).length})</button>${LABS.some(l=>l.also.includes(id))?`<button data-lab="${LABS.find(l=>l.also.includes(id)).id}">Live graph</button>`:''}</div>
- <p class="s">Never seen it, or stuck? Learn it first. Only a blank attempt can count as a pass.</p></section></div>`}
+ <div class="row">${G[id]?`<button class="${s.l||s.f||s.p?'':'m'}" data-build="${id}">Build the graph</button>`:''}<button class="${G[id]||s.l||s.f||s.p?'':'m'}" data-learn="${id}">Learn it, one line at a time</button><button class="${s.l||s.f||s.p?'m':''}" data-blank="${id}">Do it blank</button><button data-deck="${id}">Flashcards (${CARDS.filter(c=>c[1]==id).length})</button>${LABS.some(l=>l.also.includes(id))?`<button data-lab="${LABS.find(l=>l.also.includes(id)).id}">Live graph</button>`:''}</div>
+ <p class="s">Never seen it, or stuck? ${G[id]?'Build the graph':'Learn it'} first. Only a blank attempt can count as a pass.</p></section></div>`}
 
-function learn(id){const x=it(id);let n=0,shown=false;st(id).l=dk();save();
+function learn(id){key=null;const x=it(id);let n=0,shown=false;st(id).l=dk();save();
  const draw=()=>{v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><div class="q">${x.q}</div>
  ${x.steps.slice(0,n).map(s=>`<div class="st">${step(s,1)}</div>`).join('')}
  ${n<x.steps.length?`<div class="st" id="cur">${step(x.steps[n],shown)}${shown&&x.steps[n][2]?`<div class="why">${x.steps[n][2]}</div>`:''}</div>
@@ -126,6 +135,7 @@ function learn(id){const x=it(id);let n=0,shown=false;st(id).l=dk();save();
  const a=$('#sh'),b=$('#nx');if(a){a.onclick=()=>{shown=true;draw();$('#nx').focus({preventScroll:true})}}if(b)b.onclick=()=>{n++;shown=false;draw();const c=$('#cur')||$('.row');c.scrollIntoView({block:'center'})}};
  draw();scrollTo(0,0)}
 
+/*GENGINE*/
 const LOCK=300;
 function blank(id){const x=it(id);if(!S.t[id]||Date.now()-S.t[id]>3*36e5){S.t[id]=Date.now();save()}
  v.innerHTML=`<div class="w"><section><h2>${id}: blank attempt</h2><div class="q">${x.q}</div><div class="clock" id="ck" role="timer">0:00</div>
@@ -193,7 +203,7 @@ function log(){v.innerHTML=`<div class="w">${SITE?`<section><h2>Saving</h2><p>${
 
 document.addEventListener('click',e=>{const na=e.target.closest('nav a');if(na&&na.getAttribute('href')===location.hash)route();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.go){location.hash==='#'+d.go?route():location.hash=d.go}
- else if(d.learn)learn(d.learn);else if(d.deck!==undefined){newSes(d.deck||null);location.hash==='#drill'?card():location.hash='drill'}else if(d.lab){curLab=d.lab;location.hash==='#lab'?lab(curLab):location.hash='lab'}else if(d.blank){clearInterval(tick);blank(d.blank);scrollTo(0,0)}
+ else if(d.learn)learn(d.learn);else if(d.build){graphBuild(d.build)}else if(d.deck!==undefined){newSes(d.deck||null);location.hash==='#drill'?card():location.hash='drill'}else if(d.lab){curLab=d.lab;location.hash==='#lab'?lab(curLab):location.hash='lab'}else if(d.blank){clearInterval(tick);blank(d.blank);scrollTo(0,0)}
  else if(d.copy){const t=$('#'+d.copy);t.select();const ok=()=>{b.textContent='Copied'};if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,()=>{if(document.execCommand('copy'))ok()});else if(document.execCommand('copy'))ok()}});
 function route(){clearInterval(tick);key=null;const h=location.hash.slice(1)||'today',q=h.match(/^q-([MGW]\d+)$/);
  const r=q&&it(q[1])?'all':['today','all','lab','drill','log','account'].includes(h)?h:'today';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
