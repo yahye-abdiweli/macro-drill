@@ -40,7 +40,7 @@ W5:[[d('output',YV,UP),d('employment',NV,UP),d('r',RV,DN),d('the wage',WV,UP)],[
 const sup={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9,'⁻':'-','⁺':'+','ᵅ':'α','ᵈ':'d','ᴰ':'D','ˢ':'s'},sub='₀₁₂₃₄₅₆₇₈₉';
 const tidy=s=>s.replace(/[₀-₉]/g,c=>sub.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵅᵈᴰˢ]+/g,t=>{const u=[...t].map(c=>sup[c]).join('');return /^[dDs]$/.test(u)?'^'+u:'^('+u+')'}).replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/[′’‘`´]/g,"'").replace(/½/g,'(1/2)').replace(/⅓/g,'(1/3)').replace(/⅔/g,'(2/3)')
  .replace(/≥|=>(?=.*[a-z(])/g,x=>x==='≥'?'>':' ; ').replace(/≤/g,'<').replace(/>=/g,'>').replace(/<=/g,'<').replace(/→|⇒|∴/g,' ; ').replace(/\bbeta\b/gi,'β').replace(/\blambda\b/gi,'λ').replace(/\balpha\b/gi,'α').replace(/\bpi\b/gi,'π').replace(/beta/gi,'β').replace(/lambda/gi,'λ').replace(/alpha/gi,'α')
- .replace(/√/g,'sqrt').replace(/\*(?=\s*([=<>,;)+\-\/]|$))/g,'').replace(/\s+/g,' ').trim();
+ .replace(/([A-Za-z])\s*\^\s*\(\s*([dDsS])\s*\)/g,'$1^$2').replace(/√/g,'sqrt').replace(/\*(?=\s*([=<>,;)+\-\/]|$))/g,'').replace(/\s+/g,' ').trim();
 const syms={};const symOf=id=>syms[id]||(syms[id]=(SY[id]||'').split('|').filter(Boolean).flatMap(p=>{const[a,b]=p.split(':');return(b?[...b.split(','),a]:[a]).map(z=>[z,a])}).sort((a,b)=>b[0].length-a[0].length));
 function lex(s,id){const o=[],Y=symOf(id);let i=0;while(i<s.length){const r=s.slice(i);let t;if(r[0]===' '){i++;continue}if(t=r.match(/^\d+(\.\d+)?%?/)){o.push({n:t[0].endsWith('%')?parseFloat(t[0])/100:+t[0]});i+=t[0].length;continue}if(t=r.match(/^(ln|log|sqrt)/i)){o.push({f:t[0].toLowerCase()==='sqrt'?'sqrt':'ln'});i+=t[0].length;continue}if('+-*/^()'.includes(r[0])){o.push(r[0]);i++;continue}
  const y=Y.find(z=>r.startsWith(z[0]))||Y.find(z=>r.toLowerCase().startsWith(z[0].toLowerCase()));if(!y)throw new Error(r.match(/^[A-Za-z]+|^./)[0]);o.push({v:y[1]});i+=y[0].length}return o}
@@ -125,7 +125,7 @@ const OPS=['( )~(|)','[ ]~[|]','a/b~(|)/()','/',' = ',' + ',' − '],KY={
 M1:[['C₁','C₂','we','β','λ','r','s','*','ℒ','ln~ln '],['(1+β)','(1+r)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
 M2:[['c','c′','y','y′','t','t′','we','β','r₁','r₂','r','*','ln~ln '],['(1+β)','(1+r)','(1+r₁)','(1+r₂)','(y − t)','(y′ − t′)'],[...OPS,' > ',' < ',' ≤ ','max over~max over ','s.t.~ s.t. ']],
 M3:[['C','l','h','w','π','β','λ','Nˢ','*','ℒ','ln~ln '],['(1+β)','(h − l)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
-M4:[['z','K','N','w','α','π','MPN'],['(1−α)','(1/α)','^( )~^(|)','^α','^(−α)~^(−α)'],[...OPS,'max over~max over ']],
+M4:[['z','K','N','Nᴰ','w','α','π','MPN'],['(1−α)','(1/α)','^( )~^(|)','^α','^(−α)~^(−α)'],[...OPS,'max over~max over ']],
 M5:[['Nᵈ','w','z','K','π','MPN','ln~ln '],['1/3','2/3'],[...OPS,'max over~max over ']],
 M6:[['K','K′','I','d','r','π','π′','V','MC','MB','MP′K'],['Y','w','N','Y′','w′','N′'],['(1−d)','(1+r)'],OPS],
 M7:[['1.2','1.0'],OPS],
