@@ -120,4 +120,15 @@ function check(id,i,raw,ctx={}){const c=C[id][i],opts=c.any||[c];if(!raw.trim())
    else{const t=[...hard];if(bad.length)t.push('Check the direction for '+bad.join(' and ')+'.');if(mis.length)t.push('You haven’t said anything clear about '+mis.join(', or ')+'.');res={r:ok&&!hard.length&&!bad.length?'close':'no',msg:t.join(' '),sc:ok/total}}}
   if(!best||res.sc>best.sc||(res.sc===best.sc&&best.r==='read'))best=res}
  return best}
-return{check,C,KEYS:id=>({M1:['β','λ','C₁','C₂','ℒ','(1+r)','ln '],M2:['β','c′','y′','t′','r₁','r₂','>','<','≤'],M3:['β','λ','π','ℒ','ln ','(h − l)'],M4:['α','π','^','(1−α)','^(1/α)'],M5:['π','ln ','1/3'],M6:['π','π′','K′','MP′K','Y′','w′','N′'],G10:['c′','y′','t′','≤']}[id]||[])}})();
+// Buttons for each question. A | shows where the cursor lands
+const OPS=['( )~(|)','[ ]~[|]','a/b~(|)/()','/',' = ',' + ',' − '],KY={
+M1:[['C₁','C₂','we','β','λ','r','s','*','ℒ','ln~ln '],['(1+β)','(1+r)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
+M2:[['c','c′','y','y′','t','t′','we','β','r₁','r₂','r','*','ln~ln '],['(1+β)','(1+r)','(1+r₁)','(1+r₂)','(y − t)','(y′ − t′)'],[...OPS,' > ',' < ',' ≤ ','max over~max over ','s.t.~ s.t. ']],
+M3:[['C','l','h','w','π','β','λ','Nˢ','*','ℒ','ln~ln '],['(1+β)','(h − l)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
+M4:[['z','K','N','w','α','π','MPN'],['(1−α)','(1/α)','^( )~^(|)','^α','^(−α)~^(−α)'],[...OPS,'max over~max over ']],
+M5:[['Nᵈ','w','z','K','π','MPN','ln~ln '],['1/3','2/3'],[...OPS,'max over~max over ']],
+M6:[['K','K′','I','d','r','π','π′','V','MC','MB','MP′K'],['Y','w','N','Y′','w′','N′'],['(1−d)','(1+r)'],OPS],
+M7:[['1.2','1.0'],OPS],
+G10:[['c','c′','y','t','y′','t′','p','H','r'],['(1+r)','(y − t)'],[...OPS,' ≤ ']]};
+const maths=(id,i)=>(C[id][i].any||[C[id][i]]).some(o=>o.some(g=>'eqmn'.includes(g.k)));
+return{check,C,KEYS:(id,i)=>KY[id]&&maths(id,i)?KY[id].map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]})):[]}})();
