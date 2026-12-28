@@ -67,7 +67,7 @@ const segs=s=>s.split(/[;,\n]|\.(?=\s|$)|\bso\b|\band\b|\btherefore\b|\bthen\b|\
 const strip=z=>z.replace(/\b(borrower|borrow|borrows|lender|lend|lends|neither|if|when|foc|for|constraint|budget|lagrangian|lagrange|savings?|labour|supply|demand|profit|value|max|is)\b\s*:?/gi,m=>/^savings?$/i.test(m)?'':'').replace(/^\s*[:.]+/,'').replace(/[.:]\s*$/,'').trim();
 function eqs(s,id,er){const o=[];for(const z of segs(s)){const parts=strip(z).split('=').map(q=>q.trim());if(!parts.some(Boolean))continue;let R;try{R=parts.filter(Boolean).map(q=>RD(q,id))}catch(x){er.push(x.message);continue}if(R.length===1)o.push({one:R[0]});for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++)for(const a of R[i])for(const b of R[j])if(a.t===b.t||R[i].length<2||R[j].length<2)o.push({p:[a,b],t:a.t||b.t,zero:/^0$/.test(parts[parts.length-1])})}return o}
 const goalP=(q,id)=>q.split('=').map(z=>parse(z,id,false));
-function doE(g,s,id,ctx,er){const G=goalP(g.q,id),U=eqs(s,id,er),lam=g.q.includes('λ');let part=null;
+function doE(g,s,id,ctx,er){const G=goalP(g.q,id),U=eqs(s,id,er),lam=g.q.includes('λ')&&!g.strict;let part=null;
  for(const u of U){const tries=u.p?[[u.p,'']]:u.one.flatMap(o=>[...(g.x?[[[G[0],o],'']]:[]),...(/=0$/.test(g.q)?[[[o,G[1]],'Add “= 0” at the end.']]:[])]);
   for(const[p,note]of tries)for(const sg of lam?[1,-1]:[1]){const q=sg<0?p.map(flip):p;if(!same(q,G))continue;
    if(g.x){const iso=p.some((z,i)=>z.one===g.x&&!p[1-i].V.has(g.x));if(!iso){part={close:`Right so far, but it isn’t finished. Get ${pretty(g.x)} on its own.`};continue}}
@@ -82,6 +82,8 @@ function doQ(g,s,id,er){const mk=(a,b,o)=>x=>(a.f(x)-b.f(x))*(o==='>'?1:-1),gm=g
   for(let i=0;i+2<pt.length;i+=2)try{for(const a of RD(pt[i],id))for(const b of RD(pt[i+2],id)){const f=mk(a,b,pt[i+1]);let ok=true,sg=new Set();for(let k=0;k<80&&ok;k++){const x=env(symOf(id).map(q=>q[1])),A=gf(x),B=f(x);if(!isFinite(B)||(A>0)!==(B>0)&&Math.abs(A)>1e-6)ok=false;sg.add(A>0)}if(ok&&sg.size===2)return{ok:1}}}catch(x){er.push(x.message)}}
  return{msg:/[<>]/.test(s)?'The inequality isn’t right yet. Check which way it points, and which rate you used.':'Write it as an inequality, with > or <.'}}
 function val(s,id,tar,er){for(const p of RD(s,id)){const vs=[...new Set([...p.V,...tar.V])];if([...p.V].some(v=>!tar.V.has(v)))continue;let ok=true;for(let k=0;k<6;k++){const x=env(vs);if(Math.abs(p.f(x)-tar.f(x))>1e-6*(1+Math.abs(tar.f(x))))ok=false}if(ok)return true}return false}
+// An expression rather than an equation: equal in value is enough
+function doA(g,s,id,er){const z=strip(s.split('=').pop());try{if(val(z,id,parse(g.q,id),er))return{ok:1}}catch(x){er.push(x.message)}return{msg:'That isn’t equal to it yet. Check the signs and the brackets.'}}
 function doM(g,s,id,er){const mis=[],ix=s.search(/\bs\s*\.\s*t\b\.?|\bst\b|subject to|such that/i);let a=ix<0?s:s.slice(0,ix),b=ix<0?'':s.slice(ix).replace(/^(s\s*\.\s*t\b\.?|st\b|subject to|such that)\s*:?/i,'');if(!/max/i.test(a))mis.push('the word “max”');a=a.replace(/^.*?max(imi[sz]e)?\b\s*(over\b|by choosing\b|wrt\b)?/i,'').trim();if(/^max/i.test(a))a=a.slice(3);
  let c='',u=a;if(a.includes(':')){const i=a.indexOf(':');c=a.slice(0,i);u=a.slice(i+1)}else{const i=a.search(g.s?/\bU\s*=|\bU\s*\(|ln|log|β/i:/π\s*=|ln|z|\(/i);if(i>0){c=a.slice(0,i);u=a.slice(i)}}
  c=c.replace(/[{}()]/g,' ');let got=new Set();try{for(const z of c.split(/[,&]|\band\b/i)){const t=z.trim();if(t)lex(t,id).forEach(q=>q.v&&got.add(q.v))}}catch(x){}if(!g.c.every(q=>got.has(q)))mis.push('what is being chosen, straight after “max”');
@@ -106,7 +108,7 @@ function doD(g,W){const V=g.v.split('|'),cl=t=>g.cls.findIndex(c=>inC(t,c)),want
 function check(id,i,raw,ctx={}){const c=C[id][i],opts=c.any||[c];if(!raw.trim())return{r:'empty',msg:'Type your line first.'};let best=null;
  for(const goals of opts){const er=[],mis=[],bad=[],notes=[];let ok=0,close=null,total=0;const s=tidy(raw.replace(/\n/g,' ; ')),W=words(raw);
   for(const g of goals){if(g.k!=='x')total++;let r;
-   if(g.k==='e')r=doE(g,s,id,ctx,er);else if(g.k==='q')r=doQ(g,s,id,er);else if(g.k==='m')r=doM(g,s,id,er);else if(g.k==='n')r=doN(g,raw,er);
+   if(g.k==='e')r=doE(g,s,id,ctx,er);else if(g.k==='q')r=doQ(g,s,id,er);else if(g.k==='m')r=doM(g,s,id,er);else if(g.k==='n')r=doN(g,raw,er);else if(g.k==='a')r=doA(g,s,id,er);
    else if(g.k==='w'){if(has(W,g.a))ok++;else mis.push(g.l);continue}
    else if(g.k==='d'){const z=doD(g,W);if(z>0)ok++;else if(z<0)bad.push(g.l);else mis.push(g.l);continue}
    else if(g.k==='x'){if(has(W,g.a))notes.unshift('!'+g.msg);continue}
@@ -114,7 +116,7 @@ function check(id,i,raw,ctx={}){const c=C[id][i],opts=c.any||[c];if(!raw.trim())
    if(r.ok){ok++;if(r.note)notes.push(r.note)}else if(r.close)close=close||r.close;else mis.push('\u0000'+(r.msg||''))}
   const hard=notes.filter(z=>z[0]==='!').map(z=>z.slice(1));let res;
   if(ok===total&&!hard.length)res={r:'ok',msg:notes.join(' '),sc:2};
-  else{const math=goals.some(g=>'eqmn'.includes(g.k));if(math){const un=er.find(z=>z!=='end'&&z!=='bracket');const m0=mis.map(z=>z.replace('\u0000','')).filter(Boolean)[0];
+  else{const math=goals.some(g=>'eqmna'.includes(g.k));if(math){const un=er.find(z=>z!=='end'&&z!=='bracket');const m0=mis.map(z=>z.replace('\u0000','')).filter(Boolean)[0];
     if(!ok&&!close&&er.length&&!goals.some(g=>g.k==='m'))res={r:'read',msg:er[0]==='bracket'?'A bracket isn’t closed.':er[0]==='end'?'That line looks unfinished.':`I can’t read “${un.replace(/[<>&]/g,'')}”. Use the symbols from the question.`,sc:0};
     else res={r:close||ok?'close':'no',msg:close||(ok?'Part of it is right. ':'')+(m0||''),sc:close||ok?1:0}}
    else{const t=[...hard];if(bad.length)t.push('Check the direction for '+bad.join(' and ')+'.');if(mis.length)t.push('You haven’t said anything clear about '+mis.join(', or ')+'.');res={r:ok&&!hard.length&&!bad.length?'close':'no',msg:t.join(' '),sc:ok/total}}}
@@ -130,5 +132,6 @@ M5:[['Nᵈ','w','z','K','π','MPN','ln~ln '],['1/3','2/3'],[...OPS,'max over~max
 M6:[['K','K′','I','d','r','π','π′','V','MC','MB','MP′K'],['Y','w','N','Y′','w′','N′'],['(1−d)','(1+r)'],OPS],
 M7:[['1.2','1.0'],OPS],
 G10:[['c','c′','y','t','y′','t′','p','H','r'],['(1+r)','(y − t)'],[...OPS,' ≤ ']]};
-const maths=(id,i)=>(C[id][i].any||[C[id][i]]).some(o=>o.some(g=>'eqmn'.includes(g.k)));
-return{check,C,KEYS:(id,i)=>KY[id]&&maths(id,i)?KY[id].map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]})):[]}})();
+const maths=(id,i)=>(C[id][i].any||[C[id][i]]).some(o=>o.some(g=>'eqmna'.includes(g.k)));
+const reg=(id,sy,goals,ky)=>{SY[id]=sy;delete syms[id];C[id]=[goals];KY[id]=ky||[OPS]};
+return{check,C,reg,tidy,goal:{e,w,d,n,no,UP,DN,a:q=>({k:'a',q}),es:(q,x)=>({k:'e',q,x,strict:1})},KEYS:(id,i)=>KY[id]&&maths(id,i)?KY[id].map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]})):[]}})();
