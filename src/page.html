@@ -46,6 +46,7 @@ main{min-height:60vh;padding-bottom:70px}
 section{padding-top:32px}.q{background:var(--pane);border:1px solid var(--line);padding:20px 22px;margin:18px 0;border-radius:9px}.q ul,.q ol{padding-left:1.3em;margin:.5em 0}
 .st{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}.st>div:first-child{grid-column:1/-1;font-weight:600}.why{grid-column:1/-1;font-size:15px;color:var(--sub)}
 .idea{border-left:4px solid var(--hot);padding:2px 0 2px 16px;margin:18px 0}.idea p{margin:.3em 0}.idea>b,.idea summary{color:var(--hot);font-weight:600}.idea summary{cursor:pointer;min-height:32px}.rt{flex-wrap:wrap}.rt span{min-width:98px}.nmb{grid-column:1/-1;background:var(--pane);border-radius:7px;padding:9px 13px;margin-top:4px}.nmb span{display:block;font-size:14px;color:var(--sub)}.hn{color:var(--ink);font-size:16px}.gp button{min-width:140px}
+.ty{grid-column:1/-1;margin-top:6px}.ty label{display:block;font-size:15px;color:var(--sub);margin-bottom:6px}.ty input{width:100%;font-size:19px}.ks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ks button{min-width:44px;min-height:42px;padding:5px 11px;font-weight:400;text-transform:none}.vd{grid-column:1/-1}.vd p,.ty p{margin:.4em 0}.cl b{color:var(--hot)}
 .mk{display:flex;gap:6px}.mk button{min-width:46px;padding:6px 10px}.mk button[aria-pressed=true].g{background:var(--ok);border-color:var(--ok);color:var(--bg)}.mk button[aria-pressed=true].x{background:var(--red);border-color:var(--red);color:var(--bg)}
 .clock{font-size:clamp(54px,12vw,92px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 figure{margin:18px 0;background:#fff;padding:10px;border:1px solid var(--line);border-radius:6px}figure img{display:block;max-width:100%;max-height:640px;margin:auto}
@@ -63,12 +64,13 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;
 /*BUILDC*/
 /*GRAPHS*/
 /*TEACH*/
+/*CHECK*/
 /*LAB*/
 </script>
 <script>const IMG=/*IMG*/{};</script>
 <script>{
 const $=s=>document.querySelector(s),v=$('#v'),K='macro623';
-let S={i:{},c:{},d:{},m:{},g:{},k:{},t:{},ln:{},ses:null};
+let S={i:{},c:{},d:{},m:{},g:{},k:{},t:{},ln:{},ty:{},ses:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},save=()=>{keep();clearTimeout(cloud.t);cloud.t=setTimeout(send,4000)};
 const dk=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -140,28 +142,34 @@ function item(id){const x=it(id),s=st(id);
 // Teaching: the idea, then line by line with hints, then the lines that didn't match, then a round with gaps, then a changed version
 const ideaBox=id=>`<div class="idea"><b>The idea</b><p>${TEACH[id].i}</p></div>`;
 const mixed=o=>o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
+// Typing a line in: the site checks it, but you have the last word
+const typeBox=(id,val,lab)=>`<div class="ty"><label for="ti">${lab}</label><input id="ti" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(val||'')}"><div class="ks">${CHECK.KEYS(id).map(k=>`<button type="button" data-k="${k}" aria-label="Insert ${k}">${k}</button>`).join('')}</div><div id="tv" aria-live="polite"></div></div>`;
+const wireType=go=>{const t=$('#ti');v.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const a=t.selectionStart,z=t.selectionEnd;t.value=t.value.slice(0,a)+b.dataset.k+t.value.slice(z);t.focus();t.setSelectionRange(a+b.dataset.k.length,a+b.dataset.k.length)});
+ t.onpaste=t.ondrop=e=>{e.preventDefault();$('#tv').innerHTML='<p class="no">Type it yourself. Pasting is off here.</p>'};t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}};
+const said=(r,s)=>`<p class="${r.r==='ok'?'yes':r.r==='close'?'cl':'no'}"><b>${{ok:'That’s right.',close:'Close.',no:'Not yet.',read:'Check the typing.',empty:'Nothing typed.'}[r.r]}</b> ${r.msg||''}</p>`;
 function twist(id){key=null;const x=it(id),[q,o,w]=TEACH[id].t,O=mixed(o);
  v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><p class="s">One change to the question. Work it out before you look at the choices.</p><h3 style="margin:18px 0">${q}</h3><div class="op">${O.map((z,i)=>`<button data-o="${i}">${z.t}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></section></div>`;scrollTo(0,0);
  v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=O[+b.dataset.o].ok;key=null;v.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;if(O[+z.dataset.o].ok)z.classList.add('right')});if(!ok)b.classList.add('wrong');
   $('#fb').innerHTML=`<h3 style="color:var(${ok?'--ok':'--red'})">${ok?'Right':'Not quite'}</h3><p>${w}</p><h3 style="margin-top:26px">Now shut the laptop and do it blank</h3><p>You have just seen every line, so this only proves something once you can write it alone.</p><div class="row"><button class="m" data-blank="${id}">Start the blank attempt</button><button data-learn="${id}">Learn it again</button></div>`;$('#fb').scrollIntoView({block:'nearest'})});
  key=e=>{if(/^[1-4]$/.test(e.key))v.querySelector(`[data-o="${e.key-1}"]`)?.click()}}
 function learn(id,only){key=null;const x=it(id),T=TEACH[id],N=x.steps.length,LN=S.ln||(S.ln={});
- let z=only?null:LN[id];if(!z||!(z.n<N))z={n:0,miss:[]};let shown=false,hint=false,q=only?[...only]:null,flip=0;
+ let z=only?null:LN[id];if(!z||!(z.n<N))z={n:0,miss:[]};let shown=false,hint=false,txt='',vd=null,q=only?[...only]:null,flip=0;const cx={};
  const nm=i=>x.steps[i][0],ans=i=>{const t=T.s[i],w=[x.steps[i][2],t[2]].filter(Boolean).join(' ');return `<div class="m1">${x.steps[i][1]}</div>${w?`<div class="why">${w}</div>`:''}${t[1]?`<div class="nmb"><span>In numbers</span>${t[1]}</div>`:''}`};
  const route=i=>{let a=0;return `<div class="stage rt">${T.r.map(([t,k])=>{const c=i>=a+k?'dn':i>=a?'on':'';a+=k;return `<span class="${c}">${t}</span>`}).join('')}</div>`};
  const top=(i,t)=>`<h2>${id}: ${x.t}</h2><div class="q">${x.q}</div>${i===0&&!q?ideaBox(id):`<details class="idea"><summary>The idea</summary><p>${T.i}</p></details>`}${route(i)}${T.ex?`<p class="s">Numbers used: ${T.ex}.</p>`:''}<p class="s">${t}</p>`;
- const line=i=>`<div class="st" id="cur"><div>${nm(i)}</div>${shown?ans(i):hint?`<div class="why hn"><b>Hint.</b> ${T.s[i][0]}</div>`:''}</div><div class="row">${shown?'<button class="m" id="nx">Mine matched</button><button id="no">Mine didn’t</button>':`<button class="m" id="sh">I’ve written it. Show the line</button>${hint?'':'<button id="hi">Hint</button>'}`}</div>`;
+ const line=i=>{const bad=vd&&vd.r!=='ok';return `<div class="st" id="cur"><div>${nm(i)}</div>${shown?`${txt?`<div class="why">You typed: ${esc(txt)}</div>`:''}${vd?`<div class="vd">${said(vd)}</div>`:''}${ans(i)}`:`${hint?`<div class="why hn"><b>Hint.</b> ${T.s[i][0]}</div>`:''}${typeBox(id,txt,'Written it on paper? Type it here to check it, or just show the line.')}`}</div><div class="row">${shown?`<button class="${bad?'':'m'}" id="nx">Mine matched</button><button class="${bad?'m':''}" id="no">Mine didn’t</button>`:`<button class="m" id="ck1">Check it</button><button id="sh">Show the line</button>${hint?'':'<button id="hi">Hint</button>'}`}</div>`};
  const wire=(i,go)=>{const c=()=>{const e=$('#cur');if(e)e.scrollIntoView({block:'center'})};
-  if($('#hi'))$('#hi').onclick=()=>{hint=true;show();$('#sh').focus({preventScroll:true})};
-  if($('#sh'))$('#sh').onclick=()=>{shown=true;show();$('#nx').focus({preventScroll:true});$('#no').scrollIntoView({block:'nearest'})};
-  if($('#nx'))$('#nx').onclick=()=>{shown=hint=false;go(true);c()};if($('#no'))$('#no').onclick=()=>{shown=hint=false;go(false);c()}};
+  if($('#ti')){const go=()=>{txt=$('#ti').value.trim();const r=CHECK.check(id,i,txt,cx);if(r.r==='ok'){vd=r;shown=true;show();$('#nx').focus({preventScroll:true});$('#no').scrollIntoView({block:'nearest'});return}if(r.r==='close'||r.r==='no')vd=r;$('#tv').innerHTML=said(r)+(r.r==='empty'?'':'<p class="s">Fix it and check again, ask for a hint, or show the line.</p>');$('#tv').scrollIntoView({block:'nearest'})};wireType(go);$('#ck1').onclick=go}
+  if($('#hi'))$('#hi').onclick=()=>{txt=$('#ti').value;hint=true;show();$('#ti').focus({preventScroll:true})};
+  if($('#sh'))$('#sh').onclick=()=>{const w=$('#ti').value.trim();if(w!==txt.trim()||!vd){txt=w;const r=w?CHECK.check(id,i,w,cx):null;vd=r&&r.r!=='read'?r:null}shown=true;show();$('#nx').focus({preventScroll:true});$('#no').scrollIntoView({block:'nearest'})};
+  if($('#nx'))$('#nx').onclick=()=>{shown=hint=false;txt='';vd=null;go(true);c()};if($('#no'))$('#no').onclick=()=>{shown=hint=false;txt='';vd=null;go(false);c()}};
  const past=n=>Array.from({length:n},(_,i)=>`<div class="st"><div>${nm(i)}</div>${ans(i)}</div>`).join('');
  function show(){return q?again():walk()}
  function walk(){const i=z.n;v.innerHTML=`<div class="w"><section>${top(i,`Line ${i+1} of ${N}. Write your version on paper before you look.`)}${past(i)}${line(i)}</section></div>`;
   wire(i,ok=>{if(!ok)z.miss.push(i);z.n++;LN[id]=z;if(z.n<N){save();return walk()}delete LN[id];st(id).l=dk();save();q=[...z.miss];q.length?again():gaps();scrollTo(0,0)})}
  function again(){if(!q.length){if(only)return done();return gaps()}const i=q[0];
   v.innerHTML=`<div class="w"><section>${top(i,`${q.length===1?'One line':q.length+' lines'} to get right. Write it without looking back.`)}${i?`<div class="st"><div>The line before: ${nm(i-1)}</div><div class="m1">${x.steps[i-1][1]}</div></div>`:''}${line(i)}<div class="row"><button id="sk">Skip this round</button></div></section></div>`;
-  $('#sk').onclick=()=>{shown=hint=false;only?done():gaps();scrollTo(0,0)};wire(i,ok=>{q.shift();if(!ok)q.push(i);again();if(!q||!q.length)scrollTo(0,0)})}
+  $('#sk').onclick=()=>{shown=hint=false;txt='';vd=null;only?done():gaps();scrollTo(0,0)};wire(i,ok=>{q.shift();if(!ok)q.push(i);again();if(!q||!q.length)scrollTo(0,0)})}
  function gaps(){const hid=i=>(i+flip)%2===1||(!flip&&z.miss.includes(i));
   v.innerHTML=`<div class="w"><section><h2>${id}: fill the gaps</h2><div class="q">${x.q}</div><p>Some lines are missing. Write every missing line on paper first, then open them to check.</p>${x.steps.map((s,i)=>`<div class="st"><div>${s[0]}</div>${hid(i)?`<div class="gp" id="g${i}"><button data-gp="${i}">Show</button></div>`:`<div class="m1">${s[1]}</div>`}</div>`).join('')}<div class="row"><button class="m" id="gd">Done</button>${flip?'':'<button id="gf">Again, with the other lines missing</button>'}</div></section></div>`;scrollTo(0,0);
   v.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{b.parentNode.outerHTML=ans(+b.dataset.gp)});$('#gd').onclick=()=>twist(id);if($('#gf'))$('#gf').onclick=()=>{flip=1;gaps()}}
@@ -173,16 +181,25 @@ const LOCK=300;
 function blank(id){const x=it(id);if(!S.t[id]||Date.now()-S.t[id]>3*36e5){S.t[id]=Date.now();save()}
  v.innerHTML=`<div class="w"><section><h2>${id}: blank attempt</h2><div class="q">${x.q}</div><div class="clock" id="ck" role="timer">0:00</div>
  <p>On paper, closed book. Stuck on a line? Leave a gap and carry on. “idk” on paper is fine.</p>
- <div class="row"><button class="m" id="mk" disabled>Mark it</button><button id="rs">Restart the clock</button></div><p class="s" id="lk"></p></section></div>`;
- const f=()=>{const e=Math.floor((Date.now()-S.t[id])/1000);if(!$('#ck'))return clearInterval(tick);$('#ck').textContent=Math.floor(e/60)+':'+String(e%60).padStart(2,'0');const ok=e>=LOCK;$('#mk').disabled=!ok;$('#lk').textContent=ok?'Finished writing? Mark it.':'The answer unlocks after 5 minutes of trying.'};
- f();tick=setInterval(f,1000);$('#rs').onclick=()=>{S.t[id]=Date.now();save();f()};$('#mk').onclick=()=>{addTime(Math.min(3600,(Date.now()-S.t[id])/1000));save();mark(id)}}
+ <div class="row"><button class="m" id="ty" disabled>Type it in, the site marks it</button><button id="mk" disabled>Mark it myself</button><button id="rs">Restart the clock</button></div><p class="s" id="lk"></p></section></div>`;
+ const f=()=>{const e=Math.floor((Date.now()-S.t[id])/1000);if(!$('#ck'))return clearInterval(tick);$('#ck').textContent=Math.floor(e/60)+':'+String(e%60).padStart(2,'0');const ok=e>=LOCK;$('#mk').disabled=$('#ty').disabled=!ok;$('#lk').textContent=ok?'Finished writing? Mark it. Typing is only for marking, so finish on paper first.':'The answer unlocks after 5 minutes of trying.'};
+ f();tick=setInterval(f,1000);$('#rs').onclick=()=>{S.t[id]=Date.now();save();f()};const go=f=>()=>{addTime(Math.min(3600,(Date.now()-S.t[id])/1000));save();f(id)};$('#mk').onclick=go(mark);$('#ty').onclick=go(typed)}
 function mark(id){clearInterval(tick);const x=it(id),r=x.steps.map(()=>null);
  v.innerHTML=`<div class="w"><section><h2>${id}: mark your page</h2><p>Was this line on your paper, complete? A dropped λ, a wrong sign or a missing reason is a miss.</p>${figs(x)}
  ${x.steps.map((s,i)=>`<div class="st">${step(s,1)}<div class="mk" data-i="${i}"><button class="g" aria-pressed="false" aria-label="Got line ${i+1}">Got</button><button class="x" aria-pressed="false" aria-label="Missed line ${i+1}">Miss</button></div>${s[2]?`<div class="why">${s[2]}</div>`:''}</div>`).join('')}
  <div class="row"><button class="m" id="fin" disabled>Save the mark</button></div><p class="s">Source: ${x.src}</p></section></div>`;scrollTo(0,0);
  v.querySelectorAll('.mk').forEach(m=>m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.classList.contains('g');r[+m.dataset.i]=g;m.querySelector('.g').setAttribute('aria-pressed',g);m.querySelector('.x').setAttribute('aria-pressed',!g);$('#fin').disabled=r.includes(null)});
- $('#fin').onclick=()=>{const m=r.filter(q=>!q).length,s=st(id);delete S.t[id];s.u=Date.now();s.a=(s.a||0)+1;add('g');s.last=dk();if(m){s.f=(s.f||0)+1;s.m=m;delete s.p;s.w=x.steps.filter((_,i)=>!r[i]).map(q=>q[0].replace(/<[^>]+>/g,''))}else{s.p=dk();delete s.w;delete s.m}save();post('paper',report());
- v.innerHTML=`<div class="w"><section><p class="s">${pagesOn(dk())>=pageGoal(dk())?`Page ${pagesOn(dk())} marked. That’s today’s ${pageGoal(dk())} pages done.`:`Page ${pagesOn(dk())} of ${pageGoal(dk())} today.`}</p><h1>${m?`Not a pass: ${m} line${m>1?'s':''} missed`:`${id} passed`}</h1>${m?`<p>Learn these lines again with hints, then write the whole thing blank.</p>${x.steps.filter((_,i)=>!r[i]).map(q=>`<div class="st">${step(q,1)}</div>`).join('')}<div class="row"><button class="m" id="lm">Learn the lines I missed</button><button data-blank="${id}">Do it blank again</button><button data-go="today">Later</button></div>`:`<p>${passed()} of 22. Take a proper break before the next one.</p><div class="row"><button class="m" data-go="today">Back to today</button></div>`}</section></div>`;scrollTo(0,0);if(m)$('#lm').onclick=()=>learn(id,r.map((q,i)=>q?-1:i).filter(i=>i>=0))}}
+ $('#fin').onclick=()=>finish(id,r)}
+// Mark a page by typing in what is on the paper. One go at each line, and you can overrule the site
+function typed(id){clearInterval(tick);const x=it(id),N=x.steps.length,o=S.ty[id]&&S.ty[id].r.length<N?S.ty[id]:(S.ty[id]={r:[],lam:0}),cx={lam:o.lam};
+ const go=()=>{if(o.r.length>=N){const r=o.r.slice();delete S.ty[id];return finish(id,r)}const i=o.r.length,s=x.steps[i];
+  v.innerHTML=`<div class="w"><section><h2>${id}: type in your page</h2><p class="s">Line ${i+1} of ${N}. Copy what is on your paper, not what you wish you had written.</p><div class="bar"><div style="width:${i/N*100}%"></div></div><div class="st" id="cur"><div>${s[0]}</div>${typeBox(id,'','What did you write?')}</div><div class="row" id="rw"><button class="m" id="ck1">Check it</button><button id="nt">It’s not on my page</button></div></section></div>`;scrollTo(0,0);$('#ti').focus({preventScroll:true});
+  const mark1=ok=>{o.r.push(ok);o.lam=cx.lam||0;save();go()},sayAns=()=>`<div class="m1">${s[1]}</div>${s[2]?`<div class="why">${s[2]}</div>`:''}`;
+  const chk=()=>{const t=$('#ti').value.trim(),r=CHECK.check(id,i,t,cx);if(r.r==='empty'||r.r==='read'&&!$('#rw').dataset.once){$('#rw').dataset.once=r.r==='read'?1:'';$('#tv').innerHTML=said(r);return}const ok=r.r==='ok';
+   $('#cur').innerHTML=`<div>${s[0]}</div><div class="why">You typed: ${esc(t)}</div><div class="vd">${said(r)}</div>${sayAns()}`;$('#rw').innerHTML=ok?'<button class="m" id="y">Next line</button><button id="n">Mine was wrong</button>':'<button class="m" id="n">Count it as a miss</button><button id="y">Mine is right, count it</button>';$('#y').onclick=()=>mark1(true);$('#n').onclick=()=>mark1(false);$(ok?'#y':'#n').focus({preventScroll:true});$('#rw').scrollIntoView({block:'nearest'})};
+  wireType(chk);$('#ck1').onclick=chk;$('#nt').onclick=()=>{$('#cur').innerHTML=`<div>${s[0]}</div>${sayAns()}`;$('#rw').innerHTML='<button class="m" id="n">Next line</button>';$('#n').onclick=()=>mark1(false);$('#n').focus({preventScroll:true})}};go()}
+function finish(id,r){const x=it(id),m=r.filter(q=>!q).length,s=st(id);delete S.t[id];s.u=Date.now();s.a=(s.a||0)+1;add('g');s.last=dk();if(m){s.f=(s.f||0)+1;s.m=m;delete s.p;s.w=x.steps.filter((_,i)=>!r[i]).map(q=>q[0].replace(/<[^>]+>/g,''))}else{s.p=dk();delete s.w;delete s.m}save();post('paper',report());
+ v.innerHTML=`<div class="w"><section><p class="s">${pagesOn(dk())>=pageGoal(dk())?`Page ${pagesOn(dk())} marked. That’s today’s ${pageGoal(dk())} pages done.`:`Page ${pagesOn(dk())} of ${pageGoal(dk())} today.`}</p><h1>${m?`Not a pass: ${m} line${m>1?'s':''} missed`:`${id} passed`}</h1>${m?`<p>Learn these lines again with hints, then write the whole thing blank.</p>${x.steps.filter((_,i)=>!r[i]).map(q=>`<div class="st">${step(q,1)}</div>`).join('')}<div class="row"><button class="m" id="lm">Learn the lines I missed</button><button data-blank="${id}">Do it blank again</button><button data-go="today">Later</button></div>`:`<p>${passed()} of 22. Take a proper break before the next one.</p><div class="row"><button class="m" data-go="today">Back to today</button></div>`}</section></div>`;scrollTo(0,0);if(m)$('#lm').onclick=()=>learn(id,r.map((q,i)=>q?-1:i).filter(i=>i>=0))}
 
 // Building answers: the checking is copied from the EC3613 drill, so equivalent orders count as right
 const REL=/^(≥|≤|=|>|<)(?= |$)/,gapsOf=q=>[...q.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);

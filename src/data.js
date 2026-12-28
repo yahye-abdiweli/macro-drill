@@ -23,7 +23,7 @@ steps:[
 q:`U = ln c + β ln c′. The consumer lends at r<sub>1</sub> and borrows at r<sub>2</sub>, with r<sub>1</sub> &lt; r<sub>2</sub>. Income is y and y′, taxes are t and t′. When is the consumer (a) a borrower, (b) a lender, (c) neither?`,
 steps:[
 ['Lifetime wealth',`we = y − t + ${F('y′ − t′','1+r')}`],
-['The problem',`max ln c + β ln c′ &nbsp; s.t. c + ${F('c′','1+r')} = we`],
+['The problem',`max over c, c′: ln c + β ln c′ &nbsp; s.t. c + ${F('c′','1+r')} = we`],
 ['Optimal current consumption (same routine as M1)',`c* = ${F('we','1+β')}`],
 ['What makes someone a borrower? A lender?','Borrower if c* &gt; y − t. Lender if c* &lt; y − t.'],
 ['Put c* in and tidy, using the borrowing rate',`Borrower: ${F('y′ − t′','y − t')} &gt; β(1+r<sub>2</sub>)`,'Substitute we, divide by (y − t), take 1 from both sides.'],
