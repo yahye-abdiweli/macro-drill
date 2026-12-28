@@ -45,6 +45,7 @@ main{min-height:60vh;padding-bottom:70px}
 .li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.li b{flex:0 0 44px}.li span{flex:1}.li em{font-style:normal;font-size:15px;color:var(--sub);text-align:right}.li em.y{color:var(--red);font-weight:700}
 section{padding-top:32px}.q{background:var(--pane);border:1px solid var(--line);padding:20px 22px;margin:18px 0;border-radius:9px}.q ul,.q ol{padding-left:1.3em;margin:.5em 0}
 .st{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}.st>div:first-child{grid-column:1/-1;font-weight:600}.why{grid-column:1/-1;font-size:15px;color:var(--sub)}
+.idea{border-left:4px solid var(--hot);padding:2px 0 2px 16px;margin:18px 0}.idea p{margin:.3em 0}.idea>b,.idea summary{color:var(--hot);font-weight:600}.idea summary{cursor:pointer;min-height:32px}.rt{flex-wrap:wrap}.rt span{min-width:98px}.nmb{grid-column:1/-1;background:var(--pane);border-radius:7px;padding:9px 13px;margin-top:4px}.nmb span{display:block;font-size:14px;color:var(--sub)}.hn{color:var(--ink);font-size:16px}.gp button{min-width:140px}
 .mk{display:flex;gap:6px}.mk button{min-width:46px;padding:6px 10px}.mk button[aria-pressed=true].g{background:var(--ok);border-color:var(--ok);color:var(--bg)}.mk button[aria-pressed=true].x{background:var(--red);border-color:var(--red);color:var(--bg)}
 .clock{font-size:clamp(54px,12vw,92px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 figure{margin:18px 0;background:#fff;padding:10px;border:1px solid var(--line);border-radius:6px}figure img{display:block;max-width:100%;max-height:640px;margin:auto}
@@ -61,12 +62,13 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;min-height:110px;
 /*EXTRA*/
 /*BUILDC*/
 /*GRAPHS*/
+/*TEACH*/
 /*LAB*/
 </script>
 <script>const IMG=/*IMG*/{};</script>
 <script>{
 const $=s=>document.querySelector(s),v=$('#v'),K='macro623';
-let S={i:{},c:{},d:{},m:{},g:{},k:{},t:{},ses:null};
+let S={i:{},c:{},d:{},m:{},g:{},k:{},t:{},ln:{},ses:null};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},save=()=>{keep();clearTimeout(cloud.t);cloud.t=setTimeout(send,4000)};
 const dk=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -135,14 +137,36 @@ function item(id){const x=it(id),s=st(id);
  <div class="row">${G[id]?`<button class="${s.l||s.f||s.p?'':'m'}" data-build="${id}">Build the graph</button>`:''}<button class="${G[id]||s.l||s.f||s.p?'':'m'}" data-learn="${id}">Learn it, one line at a time</button><button class="${s.l||s.f||s.p?'m':''}" data-blank="${id}">Do it blank</button><button data-deck="${id}">Flashcards (${CARDS.filter(c=>c[1]==id).length})</button>${LABS.some(l=>l.also.includes(id))?`<button data-lab="${LABS.find(l=>l.also.includes(id)).id}">Live graph</button>`:''}</div>
  <p class="s">Never seen it, or stuck? ${G[id]?'Build the graph':'Learn it'} first. Only a blank attempt can count as a pass.</p></section></div>`}
 
-function learn(id){key=null;const x=it(id);let n=0,shown=false;st(id).l=dk();save();
- const draw=()=>{v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><div class="q">${x.q}</div>
- ${x.steps.slice(0,n).map(s=>`<div class="st">${step(s,1)}</div>`).join('')}
- ${n<x.steps.length?`<div class="st" id="cur">${step(x.steps[n],shown)}${shown&&x.steps[n][2]?`<div class="why">${x.steps[n][2]}</div>`:''}</div>
- <div class="row">${shown?'<button class="m" id="nx">Next line</button>':'<button class="m" id="sh">I’ve written it. Show the line</button>'}</div><p class="s">Line ${n+1} of ${x.steps.length}. Write your version on paper before you look.</p>`
- :`${figs(x)}<h3 style="margin-top:24px">Now shut the laptop and do it blank</h3><p>You have just seen every line, so this only proves something once you can write it alone.</p><div class="row"><button class="m" data-blank="${id}">Start the blank attempt</button></div>`}</section></div>`;
- const a=$('#sh'),b=$('#nx');if(a){a.onclick=()=>{shown=true;draw();$('#nx').focus({preventScroll:true})}}if(b)b.onclick=()=>{n++;shown=false;draw();const c=$('#cur')||$('.row');c.scrollIntoView({block:'center'})}};
- draw();scrollTo(0,0)}
+// Teaching: the idea, then line by line with hints, then the lines that didn't match, then a round with gaps, then a changed version
+const ideaBox=id=>`<div class="idea"><b>The idea</b><p>${TEACH[id].i}</p></div>`;
+const mixed=o=>o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
+function twist(id){key=null;const x=it(id),[q,o,w]=TEACH[id].t,O=mixed(o);
+ v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2><p class="s">One change to the question. Work it out before you look at the choices.</p><h3 style="margin:18px 0">${q}</h3><div class="op">${O.map((z,i)=>`<button data-o="${i}">${z.t}</button>`).join('')}</div><div id="fb" aria-live="polite"></div></section></div>`;scrollTo(0,0);
+ v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=O[+b.dataset.o].ok;key=null;v.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;if(O[+z.dataset.o].ok)z.classList.add('right')});if(!ok)b.classList.add('wrong');
+  $('#fb').innerHTML=`<h3 style="color:var(${ok?'--ok':'--red'})">${ok?'Right':'Not quite'}</h3><p>${w}</p><h3 style="margin-top:26px">Now shut the laptop and do it blank</h3><p>You have just seen every line, so this only proves something once you can write it alone.</p><div class="row"><button class="m" data-blank="${id}">Start the blank attempt</button><button data-learn="${id}">Learn it again</button></div>`;$('#fb').scrollIntoView({block:'nearest'})});
+ key=e=>{if(/^[1-4]$/.test(e.key))v.querySelector(`[data-o="${e.key-1}"]`)?.click()}}
+function learn(id,only){key=null;const x=it(id),T=TEACH[id],N=x.steps.length,LN=S.ln||(S.ln={});
+ let z=only?null:LN[id];if(!z||!(z.n<N))z={n:0,miss:[]};let shown=false,hint=false,q=only?[...only]:null,flip=0;
+ const nm=i=>x.steps[i][0],ans=i=>{const t=T.s[i],w=[x.steps[i][2],t[2]].filter(Boolean).join(' ');return `<div class="m1">${x.steps[i][1]}</div>${w?`<div class="why">${w}</div>`:''}${t[1]?`<div class="nmb"><span>In numbers</span>${t[1]}</div>`:''}`};
+ const route=i=>{let a=0;return `<div class="stage rt">${T.r.map(([t,k])=>{const c=i>=a+k?'dn':i>=a?'on':'';a+=k;return `<span class="${c}">${t}</span>`}).join('')}</div>`};
+ const top=(i,t)=>`<h2>${id}: ${x.t}</h2><div class="q">${x.q}</div>${i===0&&!q?ideaBox(id):`<details class="idea"><summary>The idea</summary><p>${T.i}</p></details>`}${route(i)}${T.ex?`<p class="s">Numbers used: ${T.ex}.</p>`:''}<p class="s">${t}</p>`;
+ const line=i=>`<div class="st" id="cur"><div>${nm(i)}</div>${shown?ans(i):hint?`<div class="why hn"><b>Hint.</b> ${T.s[i][0]}</div>`:''}</div><div class="row">${shown?'<button class="m" id="nx">Mine matched</button><button id="no">Mine didn’t</button>':`<button class="m" id="sh">I’ve written it. Show the line</button>${hint?'':'<button id="hi">Hint</button>'}`}</div>`;
+ const wire=(i,go)=>{const c=()=>{const e=$('#cur');if(e)e.scrollIntoView({block:'center'})};
+  if($('#hi'))$('#hi').onclick=()=>{hint=true;show();$('#sh').focus({preventScroll:true})};
+  if($('#sh'))$('#sh').onclick=()=>{shown=true;show();$('#nx').focus({preventScroll:true});$('#no').scrollIntoView({block:'nearest'})};
+  if($('#nx'))$('#nx').onclick=()=>{shown=hint=false;go(true);c()};if($('#no'))$('#no').onclick=()=>{shown=hint=false;go(false);c()}};
+ const past=n=>Array.from({length:n},(_,i)=>`<div class="st"><div>${nm(i)}</div>${ans(i)}</div>`).join('');
+ function show(){return q?again():walk()}
+ function walk(){const i=z.n;v.innerHTML=`<div class="w"><section>${top(i,`Line ${i+1} of ${N}. Write your version on paper before you look.`)}${past(i)}${line(i)}</section></div>`;
+  wire(i,ok=>{if(!ok)z.miss.push(i);z.n++;LN[id]=z;if(z.n<N){save();return walk()}delete LN[id];st(id).l=dk();save();q=[...z.miss];q.length?again():gaps();scrollTo(0,0)})}
+ function again(){if(!q.length){if(only)return done();return gaps()}const i=q[0];
+  v.innerHTML=`<div class="w"><section>${top(i,`${q.length===1?'One line':q.length+' lines'} to get right. Write it without looking back.`)}${i?`<div class="st"><div>The line before: ${nm(i-1)}</div><div class="m1">${x.steps[i-1][1]}</div></div>`:''}${line(i)}<div class="row"><button id="sk">Skip this round</button></div></section></div>`;
+  $('#sk').onclick=()=>{shown=hint=false;only?done():gaps();scrollTo(0,0)};wire(i,ok=>{q.shift();if(!ok)q.push(i);again();if(!q||!q.length)scrollTo(0,0)})}
+ function gaps(){const hid=i=>(i+flip)%2===1||(!flip&&z.miss.includes(i));
+  v.innerHTML=`<div class="w"><section><h2>${id}: fill the gaps</h2><div class="q">${x.q}</div><p>Some lines are missing. Write every missing line on paper first, then open them to check.</p>${x.steps.map((s,i)=>`<div class="st"><div>${s[0]}</div>${hid(i)?`<div class="gp" id="g${i}"><button data-gp="${i}">Show</button></div>`:`<div class="m1">${s[1]}</div>`}</div>`).join('')}<div class="row"><button class="m" id="gd">Done</button>${flip?'':'<button id="gf">Again, with the other lines missing</button>'}</div></section></div>`;scrollTo(0,0);
+  v.querySelectorAll('[data-gp]').forEach(b=>b.onclick=()=>{b.parentNode.outerHTML=ans(+b.dataset.gp)});$('#gd').onclick=()=>twist(id);if($('#gf'))$('#gf').onclick=()=>{flip=1;gaps()}}
+ function done(){v.innerHTML=`<div class="w"><section><h1>Now the whole page again</h1><p>Shut the laptop and write all of ${id} from the start, including the lines you already had.</p><div class="row"><button class="m" data-blank="${id}">Start the blank attempt</button><button data-learn="${id}">Learn it from the start</button></div></section></div>`;scrollTo(0,0)}
+ show();scrollTo(0,0);if(!q&&z.n)$('#cur').scrollIntoView({block:'center'})}
 
 /*GENGINE*/
 const LOCK=300;
@@ -158,7 +182,7 @@ function mark(id){clearInterval(tick);const x=it(id),r=x.steps.map(()=>null);
  <div class="row"><button class="m" id="fin" disabled>Save the mark</button></div><p class="s">Source: ${x.src}</p></section></div>`;scrollTo(0,0);
  v.querySelectorAll('.mk').forEach(m=>m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.classList.contains('g');r[+m.dataset.i]=g;m.querySelector('.g').setAttribute('aria-pressed',g);m.querySelector('.x').setAttribute('aria-pressed',!g);$('#fin').disabled=r.includes(null)});
  $('#fin').onclick=()=>{const m=r.filter(q=>!q).length,s=st(id);delete S.t[id];s.u=Date.now();s.a=(s.a||0)+1;add('g');s.last=dk();if(m){s.f=(s.f||0)+1;s.m=m;delete s.p;s.w=x.steps.filter((_,i)=>!r[i]).map(q=>q[0].replace(/<[^>]+>/g,''))}else{s.p=dk();delete s.w;delete s.m}save();post('paper',report());
- v.innerHTML=`<div class="w"><section><p class="s">${pagesOn(dk())>=pageGoal(dk())?`Page ${pagesOn(dk())} marked. That’s today’s ${pageGoal(dk())} pages done.`:`Page ${pagesOn(dk())} of ${pageGoal(dk())} today.`}</p><h1>${m?`Not a pass: ${m} line${m>1?'s':''} missed`:`${id} passed`}</h1>${m?`<p>Fix these on your page, close everything, then write the whole thing again.</p>${x.steps.filter((_,i)=>!r[i]).map(q=>`<div class="st">${step(q,1)}</div>`).join('')}<div class="row"><button class="m" data-blank="${id}">Do it blank again</button><button data-go="today">Later</button></div>`:`<p>${passed()} of 22. Take a proper break before the next one.</p><div class="row"><button class="m" data-go="today">Back to today</button></div>`}</section></div>`;scrollTo(0,0)}}
+ v.innerHTML=`<div class="w"><section><p class="s">${pagesOn(dk())>=pageGoal(dk())?`Page ${pagesOn(dk())} marked. That’s today’s ${pageGoal(dk())} pages done.`:`Page ${pagesOn(dk())} of ${pageGoal(dk())} today.`}</p><h1>${m?`Not a pass: ${m} line${m>1?'s':''} missed`:`${id} passed`}</h1>${m?`<p>Learn these lines again with hints, then write the whole thing blank.</p>${x.steps.filter((_,i)=>!r[i]).map(q=>`<div class="st">${step(q,1)}</div>`).join('')}<div class="row"><button class="m" id="lm">Learn the lines I missed</button><button data-blank="${id}">Do it blank again</button><button data-go="today">Later</button></div>`:`<p>${passed()} of 22. Take a proper break before the next one.</p><div class="row"><button class="m" data-go="today">Back to today</button></div>`}</section></div>`;scrollTo(0,0);if(m)$('#lm').onclick=()=>learn(id,r.map((q,i)=>q?-1:i).filter(i=>i>=0))}}
 
 // Building answers: the checking is copied from the EC3613 drill, so equivalent orders count as right
 const REL=/^(≥|≤|=|>|<)(?= |$)/,gapsOf=q=>[...q.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);
@@ -182,7 +206,7 @@ function card(){const s=S.ses,c=s.q[s.i];
  v.innerHTML=`<div class="w"><section><div class="chips" role="group" aria-label="Choose a deck">${[["","Mixed"],["M","Maths"],["G","Graphs"],["W","Written"],["X","Extras"]].concat(s.deck&&s.deck.length>1?[[s.deck,s.deck]]:[]).map(([k,t])=>`<button data-deck="${k}" aria-pressed="${(s.deck||"")==k}">${t}</button>`).join("")}</div><div class="bar"><div style="width:${s.i/s.q.length*100}%"></div></div><p class="s">${s.i+1} of ${s.q.length}, from ${nm(c.it)}${c.again?'. You missed this one earlier':''}</p><div class="q m1">${c.k==='c'?'Finish the sentence.':c.q}</div>
  ${c.o?`<div class="op m1">${c.o.map((o,i)=>`<button data-o="${i}">${o.h}</button>`).join('')}</div>`:c.k?`<div class="slot m1" id="slot" aria-live="polite"></div><div class="bank m1">${c.bank.map((b,i)=>`<button data-b="${i}">${b}</button>`).join('')}</div><div class="row"><button class="m" id="chk" disabled>Check</button></div>`:`<form class="row" id="fm"><input id="num" inputmode="decimal" autocomplete="off" aria-label="Your answer"><button class="m">Check</button></form>`}<div class="row" id="dkr"><button id="dk">I don’t know</button></div><div id="fb" aria-live="polite"></div></section></div>`;
  key=null;const done=(ok,mine,idk)=>{key=null;$('#dkr').remove();if(!ok&&!c.again){s.list=s.list||[];s.list.push({q:c.k==='c'?'Finish the sentence':c.q,a:truth(c),m:mine||''})}const o={...(S.c[c.id]||{b:0})};s.n++;if(ok&&!c.again){s.ok++;add('k');o.b=Math.min(4,o.b+1);o.d=dk([1,2,4,7,14][o.b])}else if(!ok){o.b=0;o.d=dk(1);s.miss.push(c.it);const src=CARDS.find(k=>k[0]==c.id),n=mkc(src);n.again=1;s.q.splice(Math.min(s.i+4,s.q.length),0,n)}o.u=Date.now();S.c[c.id]=o;s.i++;save();
-  $('#fb').innerHTML=`<h3 style="color:var(${ok?'--ok':'--red'})">${ok?'Right':idk?'Here’s the answer':'Not quite'}</h3>${!ok&&!c.o?`<p class="m1"><b style="font-weight:400;color:var(--ok)">${truth(c)}</b></p>`:''}<p class="m1">${c.w}</p><div class="row"><button class="m" id="nx">Next</button></div>`;$('#nx').onclick=()=>{card();scrollTo(0,0)};$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})};
+  $('#fb').innerHTML=`<h3 style="color:var(${ok?'--ok':'--red'})">${ok?'Right':idk?'Here’s the answer':'Not quite'}</h3>${!ok&&!c.o?`<p class="m1"><b style="font-weight:400;color:var(--ok)">${truth(c)}</b></p>`:''}<p class="m1">${c.w}</p><div class="row"><button class="m" id="nx">Next</button>${!ok&&TEACH[c.it]?`<button data-learn="${c.it}">Learn ${c.it} line by line</button>`:''}</div>`;$('#nx').onclick=()=>{card();scrollTo(0,0)};$('#nx').focus({preventScroll:true});$('#nx').scrollIntoView({block:'nearest'})};
  if(c.o)v.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=c.o[+b.dataset.o].i===0;v.querySelectorAll('[data-o]').forEach(z=>{z.disabled=true;if(c.o[+z.dataset.o].i===0)z.classList.add('right')});if(!ok)b.classList.add('wrong');done(ok,c.o[+b.dataset.o].h)});
  if(c.o)key=e=>{if(/^[1-4]$/.test(e.key))v.querySelector(`[data-o="${e.key-1}"]`)?.click()};
  $('#dk').onclick=()=>{v.querySelectorAll('[data-o],[data-b],#chk,#fm button,#num').forEach(z=>{z.disabled=true;if(z.dataset.o&&c.o[+z.dataset.o].i===0)z.classList.add('right')});done(false,'',true)};
