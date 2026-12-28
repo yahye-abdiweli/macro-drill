@@ -951,7 +951,7 @@ const strip=z=>z.replace(/\b(borrower|borrow|borrows|lender|lend|lends|neither|i
 function eqs(s,id,er){const o=[];for(const z of segs(s)){const parts=strip(z).split('=').map(q=>q.trim());if(!parts.some(Boolean))continue;let R;try{R=parts.filter(Boolean).map(q=>RD(q,id))}catch(x){er.push(x.message);continue}if(R.length===1)o.push({one:R[0]});for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++)for(const a of R[i])for(const b of R[j])if(a.t===b.t||R[i].length<2||R[j].length<2)o.push({p:[a,b],t:a.t||b.t,zero:/^0$/.test(parts[parts.length-1])})}return o}
 const goalP=(q,id)=>q.split('=').map(z=>parse(z,id,false));
 function doE(g,s,id,ctx,er){const G=goalP(g.q,id),U=eqs(s,id,er),lam=g.q.includes('λ');let part=null;
- for(const u of U){const tries=u.p?[[u.p,'']]:u.one.flatMap(o=>[[[G[0],o],''],...(/=0$/.test(g.q)?[[[o,G[1]],'Add “= 0” at the end.']]:[])]);
+ for(const u of U){const tries=u.p?[[u.p,'']]:u.one.flatMap(o=>[...(g.x?[[[G[0],o],'']]:[]),...(/=0$/.test(g.q)?[[[o,G[1]],'Add “= 0” at the end.']]:[])]);
   for(const[p,note]of tries)for(const sg of lam?[1,-1]:[1]){const q=sg<0?p.map(flip):p;if(!same(q,G))continue;
    if(g.x){const iso=p.some((z,i)=>z.one===g.x&&!p[1-i].V.has(g.x));if(!iso){part={close:`Right so far, but it isn’t finished. Get ${pretty(g.x)} on its own.`};continue}}
    if(lam){if(ctx.lam&&ctx.lam!==sg){part={close:'λ has the opposite sign to your earlier line. Check your signs.'};continue}ctx.lam=sg}
@@ -969,7 +969,7 @@ function doM(g,s,id,er){const mis=[],ix=s.search(/\bs\s*\.\s*t\b\.?|\bst\b|subje
  let c='',u=a;if(a.includes(':')){const i=a.indexOf(':');c=a.slice(0,i);u=a.slice(i+1)}else{const i=a.search(g.s?/\bU\s*=|\bU\s*\(|ln|log|β/i:/π\s*=|ln|z|\(/i);if(i>0){c=a.slice(0,i);u=a.slice(i)}}
  c=c.replace(/[{}()]/g,' ');let got=new Set();try{for(const z of c.split(/[,&]|\band\b/i)){const t=z.trim();if(t)lex(t,id).forEach(q=>q.v&&got.add(q.v))}}catch(x){}if(!g.c.every(q=>got.has(q)))mis.push('what is being chosen, straight after “max”');
  u=u.replace(/[,;:.]\s*$/,'').replace(/^[^=]*=/,'').replace(/^\{?\s*/,'');const T=parse(g.u,id);let ok=false;try{ok=val(u,id,T,er)}catch(x){}if(!ok)mis.push(g.s?'the utility formula':'the profit formula');
- if(g.s){const r=b?doE(e(g.s),b,id,{},[]):{};if(!r.ok)mis.push(b?'the constraint':'the constraint, after “s.t.”')}
+ if(g.s){const two=b.split('=').map(z=>z.trim()),r=two.length>1&&two[0]&&two[1]?doE(e(g.s),b,id,{},[]):{};if(!r.ok)mis.push(b?'the constraint after “s.t.”. It needs both sides and an equals sign':'the constraint, after “s.t.”')}
  const tot=g.s?4:3;return mis.length?{[mis.length<tot-1?'close':'msg']:'Check '+mis.join(', and ')+'.'}:{ok:1}}
 function doN(g,s,er){const z=tidy(s).split('=').pop().replace(/[^\d.+\-*\/()% ]/g,' ').trim();let v=NaN;try{v=parse(z,'M7').f({})}catch(x){const t=z.match(/-?\d+(\.\d+)?/g);if(t)v=+t.pop()}return Math.abs(v-g.v)<.035?{ok:1}:{msg:isNaN(v)?'Finish with a number.':'That number isn’t right yet. Check whose rate you used, and that you took off both taxes.'}}
 
