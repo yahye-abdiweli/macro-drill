@@ -17,11 +17,11 @@ const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},isD=x=>/^\d{4}-\d\d-
 const tidyI=(id,r)=>{r=obj(r);const o={};for(const k of['p','v','o','r','l','last'])if(isD(r[k]))o[k]=r[k];for(const k of['f','m','a','u'])if(pos(r[k]))o[k]=pos(r[k]);if(Array.isArray(r.w)&&!o.p){const n=it(id).steps.map(s=>s[0].replace(/<[^>]+>/g,'')),w=r.w.filter(x=>n.includes(x));if(w.length)o.w=w}return o};
 const newer=(a,b)=>{const d=(b.u||0)-(a.u||0)||(b.a||0)-(a.a||0);return d?d>0:!!b.p&&!a.p};
 // History: both devices' lines, oldest first, with anything malformed left out
-const joinH=(a,b)=>{const M=new Map();for(const e of[...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){const x=e&&ITEMS.find(q=>q.id===e.x);if(!x||!pos(e.u)||!['L','B','F','V'].includes(e.p)||!Array.isArray(e.t)||(e.p==='V'?!CHANGED[e.n]:e.p!=='F'&&!x.steps[e.n]))continue;const c={u:pos(e.u),x:e.x,n:pos(e.n),p:e.p,t:e.t.filter(q=>Array.isArray(q)).slice(-4).map(q=>[String(q[0]).slice(0,160),String(q[1]).slice(0,5)]),y:pos(e.y)};if(e.h)c.h=1;M.set(c.u+c.x+c.n+c.p,c)}return trimH([...M.values()].sort((p,q)=>p.u-q.u))};
+const cleanH=(a,b)=>{const M=new Map();for(const e of[...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])]){const x=e&&ITEMS.find(q=>q.id===e.x);if(!x||!pos(e.u)||!['L','B','F','V'].includes(e.p)||!Array.isArray(e.t)||(e.p==='V'?!CHANGED[e.n]:e.p!=='F'&&!x.steps[e.n]))continue;const c={u:pos(e.u),x:e.x,n:pos(e.n),p:e.p,t:e.t.filter(q=>Array.isArray(q)).slice(-4).map(q=>[String(q[0]).slice(0,160),String(q[1]).slice(0,5)]),y:pos(e.y)};if(e.h)c.h=1;M.set(c.u+c.x+c.n+c.p,c)}return [...M.values()].sort((p,q)=>p.u-q.u)},joinH=(a,b)=>trimH(cleanH(a,b));
 function merge(o){o=obj(o);const I=obj(o.i),C=obj(o.c);
  for(const x of ITEMS)if(I[x.id]){const b=tidyI(x.id,I[x.id]),a=S.i[x.id]||{},n=newer(a,b)?b:a,l=[a.l,b.l].filter(Boolean).sort().pop();S.i[x.id]=l?{...n,l}:{...n}}
  for(const c of CARDS){const r=obj(C[c[0]]);if(!isD(r.d))continue;const b={b:Math.min(4,pos(r.b)),d:r.d,u:pos(r.u)},a=S.c[c[0]];if(!a||b.u>(a.u||0)||(b.u===(a.u||0)&&b.d>a.d))S.c[c[0]]=b}
- S.h=joinH(S.h,o.h);
+ archPut(cleanH(S.h,o.h));S.h=joinH(S.h,o.h);
  for(const z of['d','m','g','k']){const D=obj(o[z]);for(const k in D)if(/^\d{4}-\d\d-\d\d(\|\w+)?$/.test(k))S[z][k]=Math.max(S[z][k]||0,pos(D[k]))}}
 let DEV='d1';try{DEV=localStorage.getItem(K+'.dev')||Math.random().toString(36).slice(2,8);localStorage.setItem(K+'.dev',DEV)}catch(e){}
 const cardsOn=d=>Object.keys(S.d).reduce((n,k)=>n+(k.slice(0,10)===d?S.d[k]:0),0);
