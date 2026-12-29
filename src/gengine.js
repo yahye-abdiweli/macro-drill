@@ -1,5 +1,6 @@
 // Build the graph: build it, describe it, explain it. Finishing counts as learning the item, never as a pass.
-function graphBuild(id){const g=G[id],x=it(id),lo=g.lo||0,P=(g.pans||['']).map(()=>[]);let n=0,miss=0,firstGo=0,asked=0,phase='build';
+// Draws one graph. Used by the builder and by the finished graphs
+function drawer(g,id){const lo=g.lo||0;
  const X=u=>54+u*3.4,Y=u=>20+(100-u)*(lo?2.35:3),H=lo?20+(100-lo)*2.35:320,rd=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const path=c=>'M'+(c.length>3?c.filter(p=>p[0]>=0&&p[0]<=100&&p[1]<=101&&p[1]>=lo):c).map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L');
  const draw=(e,isNew)=>{const k=isNew&&!rd?' class="new"':'',tt=(a,b,t,x='')=>`<text x="${a}" y="${b}" ${x}>${t}</text>`;
@@ -10,9 +11,12 @@ function graphBuild(id){const g=G[id],x=it(id),lo=g.lo||0,P=(g.pans||['']).map((
   if(e.w)return tt(X(e.at[0]),Y(e.at[1])+16,e.w,'class="sm"');
   if(e.x)return tt(394,H+(lo?20:38),e.x,'class="ax" text-anchor="end"');
   if(e.y)return tt(54,12,e.y,'class="ax"');return ''};
+ const svg=(P,pan,cand,fresh=[])=>`<figure class="gf">${g.pans?`<figcaption>${g.pans[pan]}</figcaption>`:''}<svg viewBox="-34 -6 436 ${H+54}" role="group" aria-label="${id} so far${g.pans?', '+g.pans[pan]:''}"><path class="axis" d="M54 16V${H}M54 ${Y(0)}H396"/>${[...P[pan]].sort((a,b)=>(a.p?1:0)+(b.d||b.s?1:0)-(b.p?1:0)-(a.d||a.s?1:0)).map(e=>draw(e,fresh.includes(e))).join('')}${cand||''}</svg></figure>`;
+ return{X,Y,H,rd,path,draw,svg}}
+function graphBuild(id){const g=G[id],x=it(id),lo=g.lo||0,P=(g.pans||['']).map(()=>[]);let n=0,miss=0,firstGo=0,asked=0,phase='build';
+ const{X,Y,H,rd,path,draw,svg}=drawer(g,id);
  let fresh=[];
- const svg=(pan,cand)=>`<figure class="gf">${g.pans?`<figcaption>${g.pans[pan]}</figcaption>`:''}<svg viewBox="-34 -6 436 ${H+54}" role="group" aria-label="${id} so far${g.pans?', '+g.pans[pan]:''}"><path class="axis" d="M54 16V${H}M54 ${Y(0)}H396"/>${[...P[pan]].sort((a,b)=>(a.p?1:0)+(b.d||b.s?1:0)-(b.p?1:0)-(a.d||a.s?1:0)).map(e=>draw(e,fresh.includes(e))).join('')}${cand||''}</svg></figure>`;
- const figs=c=>`<div class="gfs${g.pans?' two':''}">${P.map((_,i)=>svg(i,c&&c.pan===i?c.h:'')).join('')}</div>`;
+ const figs=c=>`<div class="gfs${g.pans?' two':''}">${P.map((_,i)=>svg(P,i,c&&c.pan===i?c.h:'',fresh)).join('')}</div>`;
  const head=(k,t)=>`<div class="stage">${['Build','Describe','Explain'].map((s,i)=>`<span class="${i==k?'on':i<k?'dn':''}">${s}</span>`).join('')}</div><p class="s">${t}</p>`;
  const frame=(a,b)=>{v.innerHTML=`<div class="w"><section><h2>${id}: ${x.t}</h2>${a}<div class="gb${g.pans?' wide':''}">${b}</div></section></div>`};
  const wrongBox=t=>{const f=$('#gfb');f.innerHTML=`<p class="no"><b>Not that one.</b> ${t}</p>`;f.scrollIntoView({block:'nearest'})};

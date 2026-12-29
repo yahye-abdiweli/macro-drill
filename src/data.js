@@ -122,7 +122,7 @@ steps:[
 ['A to B','On leisure, the income and substitution effects cancel (benchmark case).'],
 ['B to C','An extra pure income effect: C and l both rise.'],
 ['Result','C rises. Y = C + G rises, as G is fixed. Employment is ambiguous in general; in this drawing it ends below the benchmark.']]},
-{id:'G5',t:'Lender’s savings choice and a tax rise',src:'2025-26 paper, Section B Q1; solution, p.5–6',img:['lender','G5'],
+{id:'G5',t:'Lender’s savings choice and a tax rise',src:'2025-26 paper, Section B Q1; solution, p.5–6',img:['lender'],
 q:`A lender earns y<sub>1</sub>, y<sub>2</sub> and pays taxes t<sub>1</sub>, t<sub>2</sub>.
 <ol><li>Show their savings choice on a graph.</li><li>Show what a tax rise in period 1 does to it.</li><li>Does Ricardian equivalence apply? Explain.</li></ol>`,
 steps:[
