@@ -37,8 +37,8 @@ W4:[[w('the net marginal product','mpk|mp|marginal|net|return'),w('which way it 
 W5:[[d('output',YV,UP),d('employment',NV,UP),d('r',RV,DN),d('the wage',WV,UP)],[d('output',YV,UP),d('r',RV,UP),d('the wage',WV,DN)],[d('output',YV+'|both',UP),d('employment',NV+'|both',UP)],[w('how certain it is',AM+'|opposite|unsure|not certain')],[w('consumption',CV),w('investment','i|investment'),w('what it depends on','if|beat|beats|outweigh|outweighs|depends|when|unless')],[free(1)]]};
 
 // Reading maths
-const sup={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9,'⁻':'-','⁺':'+','ᵅ':'α','ᵈ':'d','ᴰ':'D','ˢ':'s'},sub='₀₁₂₃₄₅₆₇₈₉';
-const tidy=s=>s.replace(/[₀-₉]/g,c=>sub.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵅᵈᴰˢ]+/g,t=>{const u=[...t].map(c=>sup[c]).join('');return /^[dDs]$/.test(u)?'^'+u:'^('+u+')'}).replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/[′’‘`´]/g,"'").replace(/½/g,'(1/2)').replace(/⅓/g,'(1/3)').replace(/⅔/g,'(2/3)')
+const sup={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9,'⁻':'-','⁺':'+','ᵅ':'α','ᵈ':'d','ᴰ':'D','ˢ':'s','ᵖ':'p'},sub='₀₁₂₃₄₅₆₇₈₉';
+const tidy=s=>s.replace(/ₖ/g,'K').replace(/[₀-₉]/g,c=>sub.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵅᵈᴰˢᵖ]+/g,t=>{const u=[...t].map(c=>sup[c]).join('');return /^[dDsp]$/.test(u)?'^'+u:'^('+u+')'}).replace(/[−–—]/g,'-').replace(/[×·⋅]/g,'*').replace(/÷/g,'/').replace(/[\[{]/g,'(').replace(/[\]}]/g,')').replace(/[′’‘`´]/g,"'").replace(/½/g,'(1/2)').replace(/⅓/g,'(1/3)').replace(/⅔/g,'(2/3)')
  .replace(/≥|=>(?=.*[a-z(])/g,x=>x==='≥'?'>':' ; ').replace(/≤/g,'<').replace(/>=/g,'>').replace(/<=/g,'<').replace(/→|⇒|∴/g,' ; ').replace(/\bbeta\b/gi,'β').replace(/\blambda\b/gi,'λ').replace(/\balpha\b/gi,'α').replace(/\bpi\b/gi,'π').replace(/beta/gi,'β').replace(/lambda/gi,'λ').replace(/alpha/gi,'α')
  .replace(/([A-Za-z])\s*\^\s*\(\s*([dDsS])\s*\)/g,'$1^$2').replace(/√/g,'sqrt').replace(/\*(?=\s*([=<>,;)+\-\/]|$))/g,'').replace(/\s+/g,' ').trim();
 const syms={};const symOf=id=>syms[id]||(syms[id]=(SY[id]||'').split('|').filter(Boolean).flatMap(p=>{const[a,b]=p.split(':');return(b?[...b.split(','),a]:[a]).map(z=>[z,a])}).sort((a,b)=>b[0].length-a[0].length));
@@ -127,15 +127,21 @@ function check(id,i,raw,ctx={}){const c=C[id][i],opts=c.any||[c];if(!raw.trim())
   if(!best||res.sc>best.sc||(res.sc===best.sc&&best.r==='read'))best=res}
  return best}
 // Buttons for each question. A | shows where the cursor lands
-const OPS=['( )~(|)','[ ]~[|]','a/b~(|)/()','/',' = ',' + ',' − '],KY={
+const OPS=['( )~(|)','[ ]~[|]','a/b~(|)/()','/',' = ',' + ',' − ','1/( )~1/(|)',' = 0'],KY={
 M1:[['C₁','C₂','we','β','λ','r','s','*','ℒ','ln~ln '],['(1+β)','(1+r)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
-M2:[['c','c′','y','y′','t','t′','we','β','r₁','r₂','r','*','ln~ln '],['(1+β)','(1+r)','(1+r₁)','(1+r₂)','(y − t)','(y′ − t′)'],[...OPS,' > ',' < ',' ≤ ','max over~max over ','s.t.~ s.t. ']],
+M2:[['c','c′','y','y′','t','t′','we','β','r₁','r₂','r','*','ln~ln '],['(1+β)','(1+r)','(1+r₁)','(1+r₂)','(y − t)','(y′ − t′)'],[...OPS,' > ',' < ',' ≤ ',' ≥ ','max over~max over ','s.t.~ s.t. ']],
 M3:[['C','l','h','w','π','β','λ','Nˢ','*','ℒ','ln~ln '],['(1+β)','(h − l)'],[...OPS,'max over~max over ','s.t.~ s.t. ']],
-M4:[['z','K','N','Nᴰ','w','α','π','MPN'],['(1−α)','(1/α)','^( )~^(|)','^α','^(−α)~^(−α)'],[...OPS,'max over~max over ']],
+M4:[['z','K','N','Nᴰ','w','α','π','MPN'],['(1−α)','(1/α)','^( )~^(|)','^α','^(1−α)~^(1−α)','^(−α)~^(−α)'],[...OPS,'max over~max over ']],
 M5:[['Nᵈ','w','z','K','π','MPN','ln~ln '],['1/3','2/3'],[...OPS,'max over~max over ']],
 M6:[['K','K′','I','d','r','π','π′','V','MC','MB','MP′K'],['Y','w','N','Y′','w′','N′'],['(1−d)','(1+r)'],OPS],
 M7:[['1.2','1.0'],OPS],
 G10:[['c','c′','y','t','y′','t′','p','H','r'],['(1+r)','(y − t)'],[...OPS,' ≤ ']]};
+// For lines answered in words: the letters each graph or written answer uses, then the words that come up most
+const SAY=[' ↑',' ↓',' → ',' so ',' because ',' rises ',' falls ',' stays the same ',' shifts ',' slope '],WK={
+G1:['l','C','h','B','F','H','O','I₁','I₂','w₁','w₂','−w₁','−w₂'],G2:['Nᵈ','w','w₁','w₂','N₁*','N₂*','zF(K, Nᵈ)','w₁Nᵈ','w₂Nᵈ','MPN','A','B'],G3:['w','N','r','Nᵈ','Nˢ','w₁','w₂','N₁','N₂'],
+G4:['l','C','h','z','G','T','−G','−G/z','PPF₁','PPF₂','PPF₃','I₁','I₂','I₃','A','B','Y'],G5:['c₁','c₂','y₁ − t₁','y₂ − t₂','E₁','E₂','A','IC','−(1+r)','r'],G6:['r','r₁','B₁','B₂','Sᵖ','T','G'],
+G7:['Y','C','Cᵈ','r₁','r₂','MPC'],G8:['r','Iᵈ','z′','K′','MP′ₖ','MP′ₖ − d'],G9:['w','N','r','Y','z','Nᵈ','Nˢ','Yˢ','Yᵈ'],G10:['c','c′','y','t','y′','t′','p','H','r','A','B','E'],
+W1:['z','N','K','w','Nᵈ','MPN','MPN = w'],W2:['G','T','C','l','N','Y','w','MPN'],W3:['T','G','r','C','B','Sᵖ','t₁','t₂'],W4:['d','I','K′','r','MP′ₖ','MP′ₖ − d'],W5:['z','z′','Y','N','C','I','r','w','Yˢ','Yᵈ']};
 const maths=(id,i)=>(C[id][i].any||[C[id][i]]).some(o=>o.some(g=>'eqmna'.includes(g.k)));
 const reg=(id,sy,goals,ky)=>{SY[id]=sy;delete syms[id];C[id]=[goals];KY[id]=ky||[OPS]};
-return{check,C,reg,tidy,goal:{e,w,d,n,no,UP,DN,a:q=>({k:'a',q}),es:(q,x)=>({k:'e',q,x,strict:1})},KEYS:(id,i)=>KY[id]&&maths(id,i)?KY[id].map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]})):[]}})();
+return{check,C,reg,tidy,goal:{e,w,d,n,no,UP,DN,a:q=>({k:'a',q}),es:(q,x)=>({k:'e',q,x,strict:1})},KEYS:(id,i)=>(KY[id]&&maths(id,i)?KY[id]:[WK[id]||(KY[id]&&id!=='PQ'?KY[id][0]:0),SAY].filter(Boolean)).map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]}))}})();
