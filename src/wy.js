@@ -1,0 +1,9 @@
+const fs=require('fs'),f=s=>fs.readFileSync(s,'utf8');eval(f('data.js').replace(/^const /gm,'var ')+f('check.js').replace('const CHECK','var CHECK')+f('why.js').replace(/^const /gm,'var '));
+const un=h=>h.replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'$1').replace(/<[^>]+>/g,'');let n=0;
+for(const id in WHY)for(const i in WHY[id]){const st=ITEMS.find(x=>x.id==id).steps[i];if(!st)console.log('NO LINE',id,i);console.log(id,+i+1,un(st[0]));for(const q of WHY[id][i].p){n++;const r=ptCheck(q,un(q[1]));if(r.r!=='ok')console.log('  XX model rejected:',un(q[1]),r)}
+ const r=CHECK.check(id,+i,un(WHY[id][i].j),{});if(r.r!=='ok')console.log('  joined rejected by blank check:',r)}
+console.log(n,'points');
+const T=(id,i,k,s,w)=>{const r=ptCheck(WHY[id][i].p[k],s);if(!w.split('/').includes(r.r))console.log('XX',id,i,k,s,r)};
+T('M1',12,0,'s* remains unchanged','close/no');T('M1',12,0,'unchanged as r is not in the formula','ok');T('M1',12,1,'save more','close/no');T('M1',12,1,'save more since saving pays more','ok');T('M1',12,1,'save less because future is cheaper','close/no');T('M1',12,2,'save more as richer','close/no');T('M1',12,2,'save less, they are richer','ok');T('M1',12,3,'log utility','close/no');T('M1',12,3,'log utility and no income in period 2','ok');
+T('M5',4,0,'labour demand falls','close/no');T('M5',4,0,'wage rises so labour demand falls','ok');T('M5',4,0,'if w increases Nd decreases','ok');T('M5',4,1,'w is on the bottom','ok');T('M5',4,1,'N=1/3w','ok');T('M5',4,2,'downward sloping','ok');
+T('G5',3,1,'same consumption','close/no');T('G5',3,1,'they consume the same since lifetime wealth is unchanged','ok');T('G8',2,1,"MP'K - d = r",'ok');T('G8',2,1,"MPK'-d=r",'ok');T('G2',5,1,'MPN = w2','ok');T('G1',4,1,'leisure rises, consumption falls','close/no');T('G9',3,2,'right','close/no');T('G10',4,2,"c' stays the same because pH repays the loan",'ok');T('M7',7,0,'consumer 2 pays more','ok');
