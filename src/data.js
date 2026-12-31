@@ -195,7 +195,7 @@ steps:[
 ['Fails 2','The debt is paid by future generations.'],
 ['Fails 3','Taxes are not lump-sum, so they distort.'],
 ['Fails 4','Credit markets are imperfect: borrowers pay more than the government.'],
-['UK now, your own view','For example: a useful benchmark, but many households face borrowing limits, so tax timing is likely to matter.','This line is Claude’s suggestion, not the lecturer’s.']]},
+['UK now, your own view','For example: a useful benchmark, but borrowers, lenders and the government face different interest rates and taxes are distortionary, so tax timing is likely to matter.','The two reasons are your lecturer’s. The verdict is yours to argue.']]},
 {id:'W4',t:'Depreciation rate rises',src:'T5 04 Seminar answers, p.1',
 q:`What does a higher depreciation rate d do to the firm’s investment decision and its optimal investment schedule? Why can d rise in reality? Give an example.`,
 steps:[
