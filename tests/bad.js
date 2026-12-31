@@ -1,0 +1,2 @@
+const fs=require('fs');const C=new Function(fs.readFileSync('src/check.js','utf8')+';return CHECK')();
+for(const [id,i,t] of [['G3',3,'N up, w down, Ns stays the same'],['G3',3,'N up and w down'],['G3',1,'Ns shifts right, Nd does not move'],['G7',3,'slope is the real interest rate'],['G7',3,'the slope is the MPC'],['W3',4,"taxes aren't lump sum so they distribute"],['W3',4,"taxes aren't lump sum so they distort"],['W3',2,'taxes redistribute between consumers']])console.log(id,i,C.check(id,i,t,{}).r,'|',t)

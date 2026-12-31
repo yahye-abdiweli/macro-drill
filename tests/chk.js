@@ -1,0 +1,4 @@
+const fs=require('fs');const C=new Function(fs.readFileSync('src/check.js','utf8')+';return CHECK')();
+const A={M3:['C = w(h-l)+π','max over C,l: ln C + β ln l s.t. C = w(h-l)+π','L = ln C + β ln l + λ(C - w(h-l) - π)','1/C + λ = 0','β/l + λw = 0','C - w(h-l) - π = 0','C = wl/β','wl/β = wh - wl + π','wl(1+β) = β(wh+π)','l = β(wh+π)/(w(1+β))','N = (wh-βπ)/(w(1+β))'],M6:["K' = (1-d)K + I",'π = Y - wN - I',"π' = Y' - w'N' + (1-d)K'","V = π + π'/(1+r)",'MC = 1',"MB = (MPK' + 1 - d)/(1+r)","MPK' - d = r",'invest until the net marginal product of future capital equals the real interest rate']};
+for(const id in A)A[id].forEach((t,i)=>{const r=C.check(id,i,t,{});console.log(id,i,r.r,r.msg||'')});
+for(const [i,t] of [[0,'C=w(h-l)-π'],[9,'l=β(wh+π)/(1+β)'],[10,'N=(wl-βπ)/(w(1+β))']])console.log('wrong',i,C.check('M3',i,t,{}).r)
