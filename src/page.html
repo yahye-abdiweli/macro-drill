@@ -121,7 +121,7 @@ const nice=k=>new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',d
 const it=id=>ITEMS.find(x=>x.id==id),st=id=>S.i[id]||(S.i[id]={});
 const passed=()=>ITEMS.filter(x=>S.i[x.id]&&S.i[x.id].p).length;
 // A pass on the day you learned it has to be done again cold, on another day with no help first. v is the date of the cold pass
-const coldN=()=>ITEMS.filter(x=>S.i[x.id]&&S.i[x.id].v).length,redoCap=d=>d<'2026-12-29'||d==='2027-01-03'||d==='2027-01-04'?0:PLAN[d]?2:3;
+const coldN=()=>ITEMS.filter(x=>S.i[x.id]&&S.i[x.id].v).length,redoCap=d=>d==='2027-01-01'?3:d<'2026-12-29'||d==='2027-01-03'||d==='2027-01-04'?0:PLAN[d]?2:3;
 const due=()=>{const t=dk(),o=[];for(const [d,ids] of Object.entries(PLAN))if(d<=t)for(const i of ids)if(!st(i).p)o.push([i,d<t]);return o};
 const target=(o=0)=>Object.entries(PLAN).filter(([d])=>d<=dk(o)).reduce((a,[,x])=>a+x.length,0);
 const status=id=>{const s=st(id);return s.v?'Passed cold '+nice(s.v):s.p?'Passed, redo cold':s.f?'Missed '+(s.m||'')+' line'+(s.m==1?'':'s')+', redo':s.l?'Learned, do it blank':'Not started'};
@@ -129,7 +129,7 @@ const row=(id,late,cold)=>`<a class="li" href="#q-${id}"><b>${id}</b><span>${it(
 // The day's tasks work themselves out: what was marked, what is owed cold, what is left over and what the plan says, cut to fit the day.
 // Layout and carry-over idea copied from the EC3613 drill. START is minutes after midnight, OTHER is when EC3613 starts and ends that day.
 const START={'2026-12-29':600,'2026-12-30':600,'2026-12-31':600,'2027-01-01':540,'2027-01-02':600,'2027-01-08':600},OTHER={'2026-12-29':[840,905],'2026-12-30':[840,905],'2027-01-01':[945,1025]};
-const EXTRA={'2026-12-31':'After these: EC3613, one block, about an hour.','2027-01-01':'Before anything else, cold: M3, then the M1 explanation from memory (the last part only). The site doesn’t list those two.','2027-01-02':'All 22 again, blank, no lessons or notes first. It’s a long day, so start at 10:00.'},FIRST={'2027-01-01':['M5','G2']};
+const EXTRA={'2026-12-31':'After these: EC3613, one block, about an hour.','2027-01-01':'Before anything else, cold: M3, then the M1 explanation from memory (the last part only). The site doesn’t list those two.','2027-01-02':'All 22 again, blank, no lessons or notes first. It’s a long day, so start at 10:00.'},FIRST={'2027-01-01':['M5','G2','M6']};
 const OFF={'2027-01-10':'A day off. Nothing to do.','2027-01-12':'A day off before the exam. Pack your bag and sleep.','2027-01-13':'Exam, 09:30, Hamilton Newton.'};
 const PAPER={'2027-01-03':['Past paper, timed','2 hours, closed book, then mark it',165],'2027-01-04':['Official mock, timed','2 hours, closed book. Don’t open it before you start',135]};
 const LIMIT=d=>d==='2026-12-31'||d==='2027-01-01'||d==='2027-01-02'?900:d<='2027-01-02'?230:d==='2027-01-08'?110:170,nlines=id=>it(id).steps.length,r5=n=>Math.ceil(n/5)*5;
