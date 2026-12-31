@@ -312,8 +312,8 @@ steps:[
 ['C and I','C rises if income effects beat any rise in r. I rises if the higher MP′<sub>K</sub> beats any rise in r.'],
 ['Example','Electricity, a new energy source, a cure for a fatal disease.']]}
 ];
-const PLAN={'2026-12-28':['M1','M3','M4'],'2026-12-29':['M5','G2','G1','W1'],'2026-12-30':['M7','G5','G4','W2'],'2026-12-31':['M2','G6','W3','G3'],'2027-01-01':['M6','G8','G7','W4'],'2027-01-02':['G9','G10','W5']};
-const NOTE={'2027-01-03':'2025-26 past paper: 2 hours, timed, on paper. Then mark it and redo every miss.','2027-01-04':'Official mock: timed, closed book, one sitting, no hints. Mark it after.'};
+const PLAN={'2026-12-28':['M1','M3','M4'],'2026-12-29':['M5','G2','G1','W1'],'2026-12-30':['M7','G5','G4','W2'],'2026-12-31':['M2','G6','W3','G3','M6','G8','W4'],'2027-01-01':['G7','G9','G10','W5'],'2027-01-02':[]};
+const NOTE={'2027-01-02':'All 22 again: blank, on paper, no lessons or notes first.','2027-01-03':'2025-26 past paper: 2 hours, timed, on paper. Then mark it and redo every miss.','2027-01-04':'Official mock: timed, closed book, one sitting, no hints. Mark it after.'};
 
 // ---- Quick drill cards ----
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],N2=x=>+x.toFixed(2);
@@ -1209,10 +1209,11 @@ const status=id=>{const s=st(id);return s.v?'Passed cold '+nice(s.v):s.p?'Passed
 const row=(id,late,cold)=>`<a class="li" href="#q-${id}"><b>${id}</b><span>${it(id).t}</span><em class="${late||cold?'y':''}">${cold?'Do it cold':late?'Overdue':status(id)}</em></a>`;
 // The day's tasks work themselves out: what was marked, what is owed cold, what is left over and what the plan says, cut to fit the day.
 // Layout and carry-over idea copied from the EC3613 drill. START is minutes after midnight, OTHER is when EC3613 starts and ends that day.
-const START={'2026-12-29':600,'2026-12-30':600,'2026-12-31':600,'2027-01-01':540,'2027-01-08':600},OTHER={'2026-12-29':[840,905],'2026-12-30':[840,905],'2026-12-31':[840,900],'2027-01-01':[945,1025]};
+const START={'2026-12-29':600,'2026-12-30':600,'2026-12-31':600,'2027-01-01':540,'2027-01-02':600,'2027-01-08':600},OTHER={'2026-12-29':[840,905],'2026-12-30':[840,905],'2027-01-01':[945,1025]};
+const EXTRA={'2026-12-31':'After these: EC3613, one block, about an hour.','2027-01-01':'Before anything else, cold: M3, then the M1 explanation from memory (the last part only). The site doesn’t list those two.','2027-01-02':'All 22 again, blank, no lessons or notes first. It’s a long day, so start at 10:00.'},FIRST={'2027-01-01':['M5','G2']};
 const OFF={'2027-01-10':'A day off. Nothing to do.','2027-01-12':'A day off before the exam. Pack your bag and sleep.','2027-01-13':'Exam, 09:30, Hamilton Newton.'};
 const PAPER={'2027-01-03':['Past paper, timed','2 hours, closed book, then mark it',165],'2027-01-04':['Official mock, timed','2 hours, closed book. Don’t open it before you start',135]};
-const LIMIT=d=>d<='2027-01-02'?230:d==='2027-01-08'?110:170,nlines=id=>it(id).steps.length,r5=n=>Math.ceil(n/5)*5;
+const LIMIT=d=>d==='2026-12-31'||d==='2027-01-01'||d==='2027-01-02'?900:d<='2027-01-02'?230:d==='2027-01-08'?110:170,nlines=id=>it(id).steps.length,r5=n=>Math.ceil(n/5)*5;
 const LONG=(k,id)=>k==='cold'||k==='again'?Math.max(10,r5(nlines(id)*1.1))+5:k==='new'?r5(nlines(id)*2.5+(id[0]==='G'?25:15)):k==='alg'?5:k==='cards'?10:PAPER[id][2];
 const clockT=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),addD=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 // skip: tasks assumed done before that day. New ones among them are then owed cold. Returns what fits and what has to move on
@@ -1220,9 +1221,11 @@ function tasksFor(d,skip=[]){const T=[],over=[],done=[],isT=d===dk();if(OFF[d]||
  if(isT)for(const x of ITEMS.filter(x=>st(x.id).last===d).sort((a,b)=>(st(a.id).u||0)-(st(b.id).u||0)))done.push([st(x.id).r===d?'cold':'new',x.id]);
  if(PAPER[d])return{T:S.tk[d]?[]:[['paper',d]],over,done:S.tk[d]?[...done,['paper',d]]:done};
  const busy=new Set([...skip.map(q=>q[1]),...done.map(q=>q[1])]),free=id=>!busy.has(id),cap=Math.max(0,redoCap(d)-done.filter(q=>q[0]==='cold').length);
- const owed=ITEMS.map(x=>x.id).filter(id=>{const s=st(id);return free(id)&&(s.p?!s.v&&s.p<d:s.a&&s.last<d)}).sort((a,b)=>!!st(a).p-!!st(b).p||(st(a).u||0)-(st(b).u||0)).concat(skip.filter(q=>q[0]==='new').map(q=>q[1]));
+ const owed=ITEMS.map(x=>x.id).filter(id=>{const s=st(id);return free(id)&&(s.p?!s.v&&s.p<d:s.a&&s.last<d)}).sort((a,b)=>!!st(a).p-!!st(b).p||(st(a).u||0)-(st(b).u||0)).sort((a,b)=>((FIRST[d]||[]).includes(b)?1:0)-((FIRST[d]||[]).includes(a)?1:0)).concat(skip.filter(q=>q[0]==='new').map(q=>q[1]));
  const cold=owed.slice(0,d<'2026-12-29'?0:cap),plan=Object.entries(PLAN),fresh=f=>plan.filter(([k])=>f(k)).flatMap(([,x])=>x).filter(id=>free(id)&&!st(id).p&&!st(id).a);
  const want=[...cold.map(id=>['cold',id]),...(d>='2026-12-29'&&!(isT&&S.al.day===d)?[['alg','']]:[]),...fresh(k=>k<d).map(id=>['new',id]),...fresh(k=>k===d).map(id=>['new',id])];
+ // Saturday 2 Jan: every item blank again, anything not passed first, then the oldest passes
+ if(d==='2027-01-02'){want.length=0;const when=id=>st(id).v||st(id).p||'';want.push(...(d>='2026-12-29'&&!(isT&&S.al.day===d)?[['alg','']]:[]),...ITEMS.map(x=>x.id).filter(free).sort((a,b)=>when(a)<when(b)?-1:when(a)>when(b)?1:0).map(id=>[st(id).p?(st(id).v?'again':'cold'):st(id).a?'cold':'new',id]))}
  // After the mock there is no fixed plan: whatever has gone longest without a blank page comes round again
  if(d>'2027-01-04'){const has=new Set(want.map(q=>q[1])),n=7-done.length-want.filter(q=>q[0]!=='alg').length;if(n>0)want.push(...ITEMS.map(x=>x.id).filter(id=>free(id)&&!has.has(id)&&st(id).v&&st(id).last<d).sort((a,b)=>st(a).last<st(b).last?-1:st(a).last>st(b).last?1:0).slice(0,n).map(id=>['again',id]))}
  let used=done.reduce((n,q)=>n+LONG(...q),0);for(const q of want){const m=LONG(...q);if(used+m>LIMIT(d)&&q[0]!=='alg'&&used>0)over.push(q);else{used+=m;T.push(q)}}
@@ -1249,7 +1252,7 @@ const sizeOf={learn:id=>`${qn(nlines(id),'line')}, ${qn(lesQ(id),'question')}, a
 const sizes=id=>`<ul class="szs">${G[id]?`<li><b>Build the graph</b><span>${sizeOf.build(id)}</span></li>`:''}<li><b>Lesson</b><span>${sizeOf.learn(id)}</span></li><li><b>Blank test</b><span>${sizeOf.blank(id)}</span></li></ul>`;
 const TN={cold:['Do it cold','On paper, before you look at anything'],new:['Lesson, then blank',''],again:['Blank again','On paper, no looking first'],alg:['Algebra','5 quick ones, 5 minutes'],cards:['Cards right','About 10 minutes']};
 const tname=([k,id])=>k==='paper'?PAPER[id][0]:TN[k][0],pname=x=>x.part==='lesson'?'Lesson':x.part==='blank'?'Blank page':tname(x.q),psub=x=>x.part==='lesson'?`${qn(nlines(x.q[1]),'line')}, ${qn(lesQ(x.q[1]),'question')}, ${x.len} minutes${G[x.q[1]]?' with the graph':''}`:x.part==='blank'?bsub(x.q[1]):tsub(x.q),bsub=id=>`Closed book. ${qn(nlines(id),'line')}, ${qn(QS[id]||1,'question')}, ${blankLen(id)} minutes`,tsub=([k,id])=>k==='paper'?PAPER[id][1]:k==='new'?`${qn(nlines(id),'line')}. ${G[id]?'Graph and lesson':'Lesson'}: ${qn(lesQ(id),'question')}, ${lesLen(id)} minutes. Blank: ${qn(QS[id]||1,'question')}, ${blankLen(id)} minutes`:k==='cold'||k==='again'?bsub(id):TN[k][1],tag=([k,id])=>k==='alg'?'x =':k==='cards'?'20':k==='paper'?(id==='2027-01-04'?'Mock':'Paper'):id,hrefT=([k,id])=>k==='alg'?'algebra':k==='cards'?'drill':k==='paper'?'today':'q-'+id;
-const heading=T=>{const c=T.filter(q=>q[0]==='cold').map(q=>q[1]),n=T.filter(q=>q[0]==='new').map(q=>q[1]),a=T.filter(q=>q[0]==='again').map(q=>q[1]),p=T.find(q=>q[0]==='paper'),j=x=>x.length>1?x.slice(0,-1).join(', ')+' and '+x[x.length-1]:x[0],o=[];if(p)return PAPER[p[1]][0].toLowerCase();if(c.length)o.push(j(c)+' cold');if(n.length)o.push('learn '+j(n));if(a.length)o.push(j(a)+' blank again');return o.join(', then ')||'cards only'};
+const heading=T=>{const c=T.filter(q=>q[0]==='cold').map(q=>q[1]),n=T.filter(q=>q[0]==='new').map(q=>q[1]),a=T.filter(q=>q[0]==='again').map(q=>q[1]),p=T.find(q=>q[0]==='paper'),j=x=>x.length>1?x.slice(0,-1).join(', ')+' and '+x[x.length-1]:x[0],o=[];if(p)return PAPER[p[1]][0].toLowerCase();if(c.length+a.length>12)return'all 22 blank again';if(c.length)o.push(j(c)+' cold');if(n.length)o.push('learn '+j(n));if(a.length)o.push(j(a)+' blank again');return o.join(', then ')||'cards only'};
 function dayPlan(){const t=dk(),n=addD(t,1),{T,over,done}=tasksFor(t),z=timed(T,startOf(t),t),doneSub=q=>{const s=st(q[1]);return q[0]==='alg'?(VIEW?'Done':'Done today'):q[0]==='cards'?`${rightOn(t)} right${VIEW?'':' today'}`:q[0]==='paper'?'Done':s.p===t?(s.v===t?'Passed cold':'Passed, redo cold another day'):`${s.m} line${s.m>1?'s':''} missed, redo cold ${VIEW?'the next day':'tomorrow'}`};
  const early=t<'2026-12-28',Tm=tasksFor(n,T.filter(q=>q[1])),zt=timed(Tm.T,startOf(n),n),tg=target(),p=passed(),behind=target(-1)-p,k=q=>q[0]==='alg'||q[0]==='cards'||q[0]==='paper'?'h':q[1][0].toLowerCase();
  const cardDone=q=>`<a class="task didit" href="#${hrefT(q)}"><b>${tag(q)}</b><span>${q[1]&&q[0]!=='paper'?'Blank page':tname(q)}<small>${doneSub(q)}</small></span></a>`;
@@ -1258,6 +1261,7 @@ function dayPlan(){const t=dk(),n=addD(t,1),{T,over,done}=tasksFor(t),z=timed(T,
  const late=!VIEW&&T.length&&z.end>1260?`<p class="y">At this pace you finish at ${clockT(z.end)}. Stop at 21:00 anyway. The rest move to tomorrow by themselves.</p>`:'';
  return `<section class="plan"><div class="phead"><h2>${early?'Starts Monday 28 December':OFF[t]?VIEW?VD()+': day off':'Today: day off':(VIEW?VD():'Today')+': '+heading([...done,...T])}</h2>${tg&&!OFF[t]?`<p class="tgt ${p>=tg?'met':behind>0?'late':''}">${VIEW?'Target that night':'Target tonight'}: <b>${tg} of 22</b> passed. You ${VIEW?'had':'have'} <b>${p}</b>.${behind>0?VIEW?` You were ${behind} behind.`:` You’re ${behind} behind.`:''}</p>`:''}</div>
  ${OFF[t]?`<p>${OFF[t]}</p>`:VIEW&&T.length?`<p class="s">${T.length===1?'One thing wasn’t':T.length+' things weren’t'} finished that day. They’re the ones with a time on.</p>`:T.length?`<p class="s">Done by about ${clockT(z.end)}, with breaks. Go in this order.${t==='2027-01-05'?' <b>Before any of these, redo what the official mock lost.</b>':''}</p>`:early?'':`<p>${VIEW?'Everything on the list was done.':'Everything for today is done.'}</p>`}${late}
+ ${!VIEW&&EXTRA[t]?`<p class="y">${EXTRA[t]}</p>`:''}
  ${done.length||T.length?`<div class="tasks">${done.map(cardDone).join('')}${T.length?z.o.map(card).join(''):''}</div>`:''}
  ${!VIEW&&T.some(q=>q[0]==='paper')?'<div class="row"><button id="ptd">I’ve sat it and marked it</button></div>':''}
  ${over.length?`<p class="s">Too much for one day, so moved on: ${over.map(q=>q[1]).join(', ')}.</p>`:''}
@@ -1341,7 +1345,7 @@ function account(step,msg){if(!SITE)return today();const x=sess();step=step||(ar
 // How full an item is: a quarter for learning it, up to half more for its flashcards, full only when passed blank
 const deckOf=id=>CARDS.filter(c=>c[1]==id),fill=id=>{const s=S.i[id]||{};if(s.v)return 1;if(s.p)return .85;const k=deckOf(id);return(s.l||s.a?.25:0)+.5*k.filter(c=>S.c[c[0]]&&S.c[c[0]].b>0).length/k.length};
 // The daily goal is output: pages written blank and marked, and cards right first time. Time is only tracked.
-const CARDGOAL=20,pageGoal=d=>{if(d!==dk()||d<'2026-12-29')return planGoal(d);const x=tasksFor(d),pg=q=>['cold','new','again','paper'].includes(q[0]);return Math.max(1,x.done.filter(pg).length+x.T.filter(pg).length)},planGoal=d=>PLAN[d]?PLAN[d].length+redoCap(d):({'2027-01-03':2,'2027-01-04':1})[d]||3;
+const CARDGOAL=20,pageGoal=d=>{if(d!==dk()||d<'2026-12-29')return planGoal(d);const x=tasksFor(d),pg=q=>['cold','new','again','paper'].includes(q[0]);return Math.max(1,x.done.filter(pg).length+x.T.filter(pg).length)},planGoal=d=>d==='2027-01-02'?22:PLAN[d]?PLAN[d].length+redoCap(d):({'2027-01-03':2,'2027-01-04':1})[d]||3;
 const add=(z,n=1)=>{const k=dk()+'|'+DEV;S[z][k]=(S[z][k]||0)+n},sumOn=(z,d)=>Object.keys(S[z]).reduce((n,k)=>n+(k.slice(0,10)===d?S[z][k]:0),0);
 const pagesOn=d=>Math.max(sumOn('g',d),ITEMS.filter(x=>S.i[x.id]&&S.i[x.id].last===d).length),rightOn=d=>sumOn('k',d),met=d=>d===dk()&&d>='2026-12-29'?!OFF[d]&&!tasksFor(d).T.length:pagesOn(d)>=pageGoal(d)&&rightOn(d)>=CARDGOAL;
 const bar=(t,n,g)=>`<div class="gl1${n>=g?' ok':''}"><div><span>${t}</span><b>${n}<small>/${g}</small></b></div><div class="tr" role="progressbar" aria-label="${t}" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${Math.min(n,g)}"><i style="width:${Math.min(100,n/g*100)}%"></i></div></div>`;
