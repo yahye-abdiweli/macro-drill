@@ -21,6 +21,7 @@ const cleanH=(a,b)=>{const M=new Map();for(const e of[...(Array.isArray(a)?a:[])
 function merge(o){o=obj(o);const I=obj(o.i),C=obj(o.c);
  for(const x of ITEMS)if(I[x.id]){const b=tidyI(x.id,I[x.id]),a=S.i[x.id]||{},n=newer(a,b)?b:a,l=[a.l,b.l].filter(Boolean).sort().pop();S.i[x.id]=l?{...n,l}:{...n}}
  for(const c of CARDS){const r=obj(C[c[0]]);if(!isD(r.d))continue;const b={b:Math.min(4,pos(r.b)),d:r.d,u:pos(r.u)},a=S.c[c[0]];if(!a||b.u>(a.u||0)||(b.u===(a.u||0)&&b.d>a.d))S.c[c[0]]=b}
+ for(const [z,re] of[['nq',/^[tn]\d+$/],['er',/^[A-Za-z]\d+\|\d+$/]]){const D=obj(o[z]),T=S[z]=obj(S[z]);for(const k in D)if(re.test(k)){const r=obj(D[k]),c={u:pos(r.u)};for(const f of['s','n','r','c'])if(r[f]!==undefined)c[f]=pos(r[f]);for(const f of['l','d'])if(isD(r[f]))c[f]=r[f];if(Array.isArray(r.w))c.w=r.w.map(pos).slice(0,20);if(!T[k]||c.u>(T[k].u||0))T[k]=c}}
  archPut(cleanH(S.h,o.h));S.h=joinH(S.h,o.h);
  for(const z of['d','m','g','k']){const D=obj(o[z]);for(const k in D)if(/^\d{4}-\d\d-\d\d(\|\w+)?$/.test(k))S[z][k]=Math.max(S[z][k]||0,pos(D[k]))}}
 let DEV='d1';try{DEV=localStorage.getItem(K+'.dev')||Math.random().toString(36).slice(2,8);localStorage.setItem(K+'.dev',DEV)}catch(e){}
@@ -29,7 +30,7 @@ async function send(){if(!SITE||!sess())return;if(cloud.busy){cloud.again=true;r
  try{const t=await token(),url='/rest/v1/drill_docs',rep={token:t,keep:true,head:{Prefer:'return=representation'}};let saved=false;
   // Read, merge, then save only if nobody else saved in between. Otherwise read and merge again.
   for(let n=0;n<5&&!saved;n++){const rows=await api(url+'?select=data,updated_at&path=eq.macro%2Fstate',{token:t}),row=rows[0];if(row)merge(row.data);keep();
-   const body={data:{i:S.i,c:S.c,d:S.d,m:S.m,g:S.g,k:S.k,h:S.h||[]},updated_at:new Date().toISOString()};
+   const body={data:{i:S.i,c:S.c,d:S.d,m:S.m,g:S.g,k:S.k,h:S.h||[],nq:S.nq||{},er:S.er||{}},updated_at:new Date().toISOString()};
    const r=row?await api(url+'?select=path&path=eq.macro%2Fstate&updated_at=eq.'+encodeURIComponent(row.updated_at),{...rep,method:'PATCH',body}):await api(url+'?select=path&on_conflict=user_id,path',{...rep,head:{Prefer:'resolution=ignore-duplicates,return=representation'},body:{...body,path:'macro/state'}});
    saved=!!(r&&r.length);if(!saved)await nap(100+Math.random()*300)}
   if(!saved)throw new Error('busy');

@@ -214,7 +214,7 @@ steps:[
 ['Example','Electricity, a new energy source, a cure for a fatal disease.']]}
 ];
 const PLAN={'2026-12-28':['M1','M3','M4'],'2026-12-29':['M5','G2','G1','W1'],'2026-12-30':['M7','G5','G4','W2'],'2026-12-31':['M2','G6','W3','G3','M6','G8','W4'],'2027-01-01':['G7','G9','G10','W5'],'2027-01-02':[]};
-const NOTE={'2027-01-02':'All 22 again: blank, on paper, no lessons or notes first.','2027-01-03':'2025-26 past paper: 2 hours, timed, on paper. Then mark it and redo every miss.','2027-01-04':'Official mock: timed, closed book, one sitting, no hints. Mark it after.'};
+const NOTE={'2027-01-02':'All 22 again: blank, on paper, no lessons or notes first.','2027-01-03':'2025-26 past paper: 2 hours, timed, on paper. Then mark it and redo every miss.','2027-01-04':'Official mock: timed, closed book, one sitting, no hints. Mark it after.','2027-01-05':'Lecture gaps: four a day until Friday, after your missed pages. Start with the first three.'};
 
 // ---- Quick drill cards ----
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],N2=x=>+x.toFixed(2);
