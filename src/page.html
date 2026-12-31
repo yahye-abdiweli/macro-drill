@@ -129,7 +129,7 @@ const row=(id,late,cold)=>`<a class="li" href="#q-${id}"><b>${id}</b><span>${it(
 // The day's tasks work themselves out: what was marked, what is owed cold, what is left over and what the plan says, cut to fit the day.
 // Layout and carry-over idea copied from the EC3613 drill. START is minutes after midnight, OTHER is when EC3613 starts and ends that day.
 const START={'2026-12-29':600,'2026-12-30':600,'2026-12-31':600,'2027-01-01':540,'2027-01-02':600,'2027-01-08':600},OTHER={'2026-12-29':[840,905],'2026-12-30':[840,905],'2027-01-01':[945,1025]};
-const EXTRA={'2026-12-31':'After these: EC3613, one block, about an hour.','2027-01-01':'Before anything else, cold: M3, then the M1 explanation from memory (the last part only). The site doesn’t list those two.','2027-01-02':'All 22 again, blank, no lessons or notes first. It’s a long day, so start at 10:00.'},FIRST={'2027-01-01':['M5','G2','M6']};
+const EXTRA={'2026-12-31':'After these: EC3613, one block, about an hour.','2027-01-01':'Cold first: M3 and M1, whole pages, before you look at anything.','2027-01-02':'All 22 again, blank, no lessons or notes first. It’s a long day, so start at 10:00.'},FIRST={'2027-01-01':['M5','G2','M6']},MUST={'2027-01-01':['M3','M1']};
 const OFF={'2027-01-10':'A day off. Nothing to do.','2027-01-12':'A day off before the exam. Pack your bag and sleep.','2027-01-13':'Exam, 09:30, Hamilton Newton.'};
 const PAPER={'2027-01-03':['Past paper, timed','2 hours, closed book, then mark it',165],'2027-01-04':['Official mock, timed','2 hours, closed book. Don’t open it before you start',135]};
 const LIMIT=d=>d==='2026-12-31'||d==='2027-01-01'||d==='2027-01-02'?900:d<='2027-01-02'?230:d==='2027-01-08'?110:170,nlines=id=>it(id).steps.length,r5=n=>Math.ceil(n/5)*5;
@@ -139,9 +139,9 @@ const clockT=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).pad
 function tasksFor(d,skip=[]){const T=[],over=[],done=[],isT=d===dk();if(OFF[d]||d>'2027-01-13'||d<'2026-12-28')return{T,over,done};
  if(isT)for(const x of ITEMS.filter(x=>st(x.id).last===d).sort((a,b)=>(st(a.id).u||0)-(st(b.id).u||0)))done.push([st(x.id).r===d?'cold':'new',x.id]);
  if(PAPER[d])return{T:S.tk[d]?[]:[['paper',d]],over,done:S.tk[d]?[...done,['paper',d]]:done};
- const busy=new Set([...skip.map(q=>q[1]),...done.map(q=>q[1])]),free=id=>!busy.has(id),cap=Math.max(0,redoCap(d)-done.filter(q=>q[0]==='cold').length);
+ const busy=new Set([...skip.map(q=>q[1]),...done.map(q=>q[1])]),free=id=>!busy.has(id),must=MUST[d]||[],cap=Math.max(0,redoCap(d)-done.filter(q=>q[0]==='cold'&&!must.includes(q[1])).length);
  const owed=ITEMS.map(x=>x.id).filter(id=>{const s=st(id);return free(id)&&(s.p?!s.v&&s.p<d:s.a&&s.last<d)}).sort((a,b)=>!!st(a).p-!!st(b).p||(st(a).u||0)-(st(b).u||0)).sort((a,b)=>((FIRST[d]||[]).includes(b)?1:0)-((FIRST[d]||[]).includes(a)?1:0)).concat(skip.filter(q=>q[0]==='new').map(q=>q[1]));
- const cold=owed.slice(0,d<'2026-12-29'?0:cap),plan=Object.entries(PLAN),fresh=f=>plan.filter(([k])=>f(k)).flatMap(([,x])=>x).filter(id=>free(id)&&!st(id).p&&!st(id).a);
+ const cold=[...must.filter(free),...owed.filter(id=>!must.includes(id)).slice(0,d<'2026-12-29'?0:cap)],plan=Object.entries(PLAN),fresh=f=>plan.filter(([k])=>f(k)).flatMap(([,x])=>x).filter(id=>free(id)&&!st(id).p&&!st(id).a);
  const want=[...cold.map(id=>['cold',id]),...(d>='2026-12-29'&&!(isT&&S.al.day===d)?[['alg','']]:[]),...fresh(k=>k<d).map(id=>['new',id]),...fresh(k=>k===d).map(id=>['new',id])];
  // Saturday 2 Jan: every item blank again, anything not passed first, then the oldest passes
  if(d==='2027-01-02'){want.length=0;const when=id=>st(id).v||st(id).p||'';want.push(...(d>='2026-12-29'&&!(isT&&S.al.day===d)?[['alg','']]:[]),...ITEMS.map(x=>x.id).filter(free).sort((a,b)=>when(a)<when(b)?-1:when(a)>when(b)?1:0).map(id=>[st(id).p?(st(id).v?'again':'cold'):st(id).a?'cold':'new',id]))}
