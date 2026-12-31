@@ -145,3 +145,10 @@ W1:['z','N','K','w','Nᵈ','MPN','MPN = w'],W2:['G','T','C','l','N','Y','w','MPN
 const maths=(id,i)=>(C[id][i].any||[C[id][i]]).some(o=>o.some(g=>'eqmna'.includes(g.k)));
 const reg=(id,sy,goals,ky)=>{SY[id]=sy;delete syms[id];C[id]=[goals];KY[id]=ky||[OPS]};
 return{check,C,reg,tidy,goal:{e,w,d,n,no,UP,DN,a:q=>({k:'a',q}),es:(q,x)=>({k:'e',q,x,strict:1})},KEYS:(id,i)=>(KY[id]&&maths(id,i)?KY[id]:[WK[id]||(KY[id]&&id!=='PQ'?KY[id][0]:0),SAY].filter(Boolean)).map(r=>r.map(k=>{const[a,b]=k.split('~');return[a.trim(),b||a]}))}})();
+
+// Three known wrong answers the keyword marking let through
+{const orig=CHECK.check;CHECK.check=(id,i,t,o)=>{const s=String(t).toLowerCase();
+ const bad=id==='G3'&&/(\bn\^?_?s\b|labou?r supply)[^,.;]{0,15}(stays|unchanged|same|(does ?n.?t|does not) (move|shift|change))/.test(s)?'N<sup>s</sup> is the curve that shifts.'
+  :id==='G7'&&/slope[^,.;]{0,30}interest|interest( rate)?[^,.;]{0,10}slope/.test(s)?'The slope is the MPC, not the interest rate.'
+  :id==='W3'&&/\bdistributes?\b/.test(s)&&/lump/.test(s)&&!/distort/.test(s)?'Taxes that are not lump-sum distort choices. That is a different point from redistributing.':'';
+ const r=orig(id,i,t,o);return bad?{...r,r:'no',msg:bad}:r}}
