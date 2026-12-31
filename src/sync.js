@@ -39,7 +39,7 @@ async function send(){if(!SITE||!sess())return;if(cloud.busy){cloud.again=true;r
   cloud.state='Saved online'}catch(e){cloud.state=sess()?'Offline. It’ll save when you’re back online':'Signed out. Sign in to save online'}
  cloud.busy=false;if(cloud.again){cloud.again=false;return send()}}
 const post=(kind,text)=>{if(!SITE)return;const o=box('outbox')||{},k=Object.keys(o);if(k.length>30)delete o[k.sort()[0]];o[String(Date.now())]={kind,text,day:dk()};box('outbox',o);save()};
-if(SITE){if(sess())send().then(()=>{if(['','#today','#all'].includes(location.hash))route()});addEventListener('online',send)}
+if(SITE){if(sess())send().then(()=>{if(['','#today','#all','#progress'].includes(location.hash))route()});addEventListener('online',send)}
 addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(cloud.t);send()}});
 addEventListener('storage',e=>{if(e.key===K&&e.newValue)try{merge(JSON.parse(e.newValue))}catch(x){}});
 
