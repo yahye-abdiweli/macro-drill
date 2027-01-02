@@ -31,7 +31,7 @@ steps:[
 ['Neither',`β(1+r<sub>1</sub>) ≤ ${F('y′ − t′','y − t')} ≤ β(1+r<sub>2</sub>)`,'They sit on the kink, at their endowment.']]},
 {id:'M3',t:'Consumption and leisure',src:'T1 04 Seminar principles and answers, p.1',
 q:`A consumer has h hours, split between leisure l and work. The wage is w and profit income is π. U = ln C + β ln l.
-<ul><li>Write the budget constraint.</li><li>Write the Lagrangian and find the FOCs.</li><li>Find labour supplied.</li></ul>`,
+<ul><li>Write the budget constraint.</li><li>Write the full max line.</li><li>Write the Lagrangian and find the FOCs.</li><li>Find labour supplied.</li></ul>`,
 steps:[
 ['Budget constraint','C = w(h − l) + π','Hours worked are h − l. Profit is added on, not multiplied.'],
 ['The full max line','max over C, l: ln C + β ln l &nbsp; s.t. C = w(h − l) + π'],
